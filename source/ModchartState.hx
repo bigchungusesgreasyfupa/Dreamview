@@ -441,22 +441,22 @@ class ModchartState
 				// hud/camera
 
 				Lua_helper.add_callback(lua,"initBackgroundVideo", function(videoName:String) {
-					trace('playing assets/videos/' + videoName + '.webm');
-					PlayState.instance.backgroundVideo("assets/videos/" + videoName + ".webm");
+					trace('playing assets/videos/' + videoName + '.mp4');
+					PlayState.instance.backgroundVideo("assets/videos/" + videoName + ".mp4");
 				});
 
+				
 				Lua_helper.add_callback(lua,"pauseVideo", function() {
-					if (!GlobalVideo.get().paused)
-						GlobalVideo.get().pause();
+					PlayState.instance.videoSprite.pause();
+
 				});
 
 				Lua_helper.add_callback(lua,"resumeVideo", function() {
-					if (GlobalVideo.get().paused)
-						GlobalVideo.get().pause();
+					PlayState.instance.videoSprite.resume();
 				});
 				
 				Lua_helper.add_callback(lua,"restartVideo", function() {
-					GlobalVideo.get().restart();
+					PlayState.instance.videoSprite.bitmap.time = 0;
 				});
 
 				Lua_helper.add_callback(lua,"getVideoSpriteX", function() {

@@ -8,7 +8,7 @@ import openfl.events.KeyboardEvent;
 import Replay.Ana;
 import Replay.Analysis;
 #if cpp
-import webm.WebmPlayer;
+import hxvlc.flixel.FlxVideoSprite;
 #end
 import flixel.input.keyboard.FlxKey;
 import haxe.Exception;
@@ -442,7 +442,7 @@ class PlayState extends MusicBeatState
 						add(phillyTrain);
 					}
 
-					trainSound = new FlxSound().loadEmbedded(Paths.sound('train_passes','week3'));
+					trainSound = new FlxSound().load(Paths.sound('train_passes','week3'));
 					FlxG.sound.list.add(trainSound);
 
 					// var cityLights:FlxSprite = new FlxSprite().loadGraphic(AssetPaths.win0.png);
@@ -1128,6 +1128,8 @@ class PlayState extends MusicBeatState
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN,handleInput);
 
 		super.create();
+		
+		//backgroundVideo("placeholder");
 	}
 
 	function schoolIntro(?dialogueBox:DialogueBox):Void
@@ -1492,7 +1494,7 @@ class PlayState extends MusicBeatState
 		}
 
 		if (useVideo)
-			GlobalVideo.get().resume();
+			videoSprite?.resume();
 		
 		#if windows
 		// Updating Discord Rich Presence (with Time Left)
@@ -1500,19 +1502,15 @@ class PlayState extends MusicBeatState
 		#end
 	}
 
-	var debugNum:Int = 0;
-
 	private function generateSong(dataPath:String):Void
 	{
-		// FlxG.log.add(ChartParser.parse());
-
 		var songData = SONG;
 		Conductor.changeBPM(songData.bpm);
 
 		curSong = songData.song;
 
 		if (SONG.needsVoices)
-			vocals = new FlxSound().loadEmbedded(Paths.voices(PlayState.SONG.song));
+			vocals = new FlxSound().load(Paths.voices(PlayState.SONG.song));
 		else
 			vocals = new FlxSound();
 
@@ -1811,6 +1809,9 @@ class PlayState extends MusicBeatState
 				FlxG.sound.music.pause();
 				vocals.pause();
 			}
+			
+			if (useVideo)
+				videoSprite?.pause();
 
 			#if windows
 			DiscordClient.changePresence("PAUSED on " + SONG.song + " (" + storyDifficultyText + ") " + Ratings.GenerateLetterRank(accuracy), "Acc: " + HelperFunctions.truncateFloat(accuracy, 2) + "% | Score: " + songScore + " | Misses: " + misses  , iconRPC);
@@ -1835,6 +1836,9 @@ class PlayState extends MusicBeatState
 				startTimer.active = true;
 			paused = false;
 
+			if (useVideo)
+				videoSprite?.resume();
+			
 			#if windows
 			if (startTimer.finished)
 			{
@@ -1876,6 +1880,18 @@ class PlayState extends MusicBeatState
 	public var stopUpdate = false;
 	public var removedVideo = false;
 
+	public function removeVideoSprite()
+	{
+		if (videoSprite != null)
+		{
+			videoSprite?.stop();
+			remove(videoSprite);
+			FlxG.stage.window.onFocusOut.remove(focusOut);
+			FlxG.stage.window.onFocusIn.remove(focusIn);
+			removedVideo = true;
+		}
+	}
+
 	override public function update(elapsed:Float)
 	{
 		#if !debug
@@ -1884,20 +1900,6 @@ class PlayState extends MusicBeatState
 
 		if (PlayStateChangeables.botPlay && FlxG.keys.justPressed.ONE)
 			camHUD.visible = !camHUD.visible;
-
-
-		if (useVideo && GlobalVideo.get() != null && !stopUpdate)
-			{		
-				if (GlobalVideo.get().ended && !removedVideo)
-				{
-					remove(videoSprite);
-					FlxG.stage.window.onFocusOut.remove(focusOut);
-					FlxG.stage.window.onFocusIn.remove(focusIn);
-					removedVideo = true;
-				}
-			}
-
-
 		
 		#if windows
 		if (executeModchart && luaModchart != null && songStarted)
@@ -2027,11 +2029,7 @@ class PlayState extends MusicBeatState
 		{
 			if (useVideo)
 				{
-					GlobalVideo.get().stop();
-					remove(videoSprite);
-					FlxG.stage.window.onFocusOut.remove(focusOut);
-					FlxG.stage.window.onFocusIn.remove(focusIn);
-					removedVideo = true;
+					removeVideoSprite();
 				}
 			#if windows
 			DiscordClient.changePresence("Chart Editor", null, null, true);
@@ -2050,8 +2048,8 @@ class PlayState extends MusicBeatState
 		// FlxG.watch.addQuick('VOL', vocals.amplitudeLeft);
 		// FlxG.watch.addQuick('VOLRight', vocals.amplitudeRight);
 
-		iconP1.setGraphicSize(Std.int(FlxMath.lerp(150, iconP1.width, 0.05)));
-		iconP2.setGraphicSize(Std.int(FlxMath.lerp(150, iconP2.width, 0.05)));
+		iconP1.setGraphicSize(Std.int(FlxMath.lerp(150, iconP1.width, 0.50)));
+		iconP2.setGraphicSize(Std.int(FlxMath.lerp(150, iconP2.width, 0.50)));
 
 		iconP1.updateHitbox();
 		iconP2.updateHitbox();
@@ -2081,11 +2079,7 @@ class PlayState extends MusicBeatState
 		{
 			if (useVideo)
 				{
-					GlobalVideo.get().stop();
-					remove(videoSprite);
-					FlxG.stage.window.onFocusOut.remove(focusOut);
-					FlxG.stage.window.onFocusIn.remove(focusIn);
-					removedVideo = true;
+					removeVideoSprite();
 				}
 
 			FlxG.switchState(()->new AnimationDebug(SONG.player2));
@@ -2659,10 +2653,7 @@ class PlayState extends MusicBeatState
 		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN,handleInput);
 		if (useVideo)
 			{
-				GlobalVideo.get().stop();
-				FlxG.stage.window.onFocusOut.remove(focusOut);
-				FlxG.stage.window.onFocusIn.remove(focusIn);
-				PlayState.instance.remove(PlayState.instance.videoSprite);
+				removeVideoSprite();
 			}
 
 		if (isStoryMode)
@@ -3338,11 +3329,9 @@ class PlayState extends MusicBeatState
 			public var fuckingVolume:Float = 1;
 			public var useVideo = false;
 
-			public static var webmHandler:WebmHandler;
-
 			public var playingDathing = false;
 
-			public var videoSprite:FlxSprite;
+			public var videoSprite:FlxVideoSprite;
 
 			public function focusOut() {
 				if (paused)
@@ -3363,61 +3352,40 @@ class PlayState extends MusicBeatState
 			{ 
 				// nada 
 			}
-
-
-			public function backgroundVideo(source:String) // for background videos
+			
+			public function backgroundVideo(source:String) // for background videos what else
 				{
 					#if cpp
 					useVideo = true;
-			
+					
 					FlxG.stage.window.onFocusOut.add(focusOut);
 					FlxG.stage.window.onFocusIn.add(focusIn);
-
-					var ourSource:String = "assets/videos/daWeirdVid/dontDelete.webm";
-					WebmPlayer.SKIP_STEP_LIMIT = 90;
-					var str1:String = "WEBM SHIT"; 
-					webmHandler = new WebmHandler();
-					webmHandler.source(ourSource);
-					webmHandler.makePlayer();
-					webmHandler.webm.name = str1;
-			
-					GlobalVideo.setWebm(webmHandler);
-
-					GlobalVideo.get().source(source);
-					GlobalVideo.get().clearPause();
-					if (GlobalVideo.isWebm)
-					{
-						GlobalVideo.get().updatePlayer();
-					}
-					GlobalVideo.get().show();
-			
-					if (GlobalVideo.isWebm)
-					{
-						GlobalVideo.get().restart();
-					} else {
-						GlobalVideo.get().play();
-					}
 					
-					var data = webmHandler.webm.bitmapData;
-			
-					videoSprite = new FlxSprite(-470,-30).loadGraphic(data);
-			
-					videoSprite.setGraphicSize(Std.int(videoSprite.width * 1.2));
-			
-					remove(gf);
-					remove(boyfriend);
-					remove(dad);
+					for (character in [gf, dad, boyfriend])
+						remove(character);
+					
+					videoSprite = new FlxVideoSprite(0, 0);
+					videoSprite.antialiasing = true;
+					videoSprite.bitmap.onVideoFormatSetup.add(function():Void
+					{
+						if (videoSprite.bitmap != null && videoSprite.bitmap.bitmapData != null)
+						{
+							final scale:Float = Math.min(FlxG.width / videoSprite.bitmap.bitmapData.width, FlxG.height / videoSprite.bitmap.bitmapData.height);
+
+							videoSprite.setGraphicSize(videoSprite.bitmap.bitmapData.width * scale, videoSprite.bitmap.bitmapData.height * scale);
+							videoSprite.updateHitbox();
+							videoSprite.screenCenter();
+						}
+					});
+					videoSprite.bitmap.onEndReached.add(videoSprite.destroy);
+
+					if (videoSprite.load(Paths.video(source)))
+						FlxTimer.wait(0.001, () -> videoSprite.play());
+
 					add(videoSprite);
-					add(gf);
-					add(boyfriend);
-					add(dad);
-			
-					trace('poggers');
-			
-					if (!songStarted)
-						webmHandler.pause();
-					else
-						webmHandler.resume();
+					
+					for (character in [gf, dad, boyfriend])
+						add(character);
 					#end
 				}
 

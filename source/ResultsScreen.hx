@@ -53,7 +53,9 @@ class ResultsScreen extends FlxSubState
         background.scrollFactor.set();
         add(background);
 
-        music = new FlxSound().loadEmbedded(Paths.music('breakfast'), true, true);
+        music = new FlxSound().load(Paths.music('breakfast'));
+		music.looped = true;
+		music.autoDestroy = true;
 		music.volume = 0;
 		music.play(false, FlxG.random.int(0, Std.int(music.length / 2)));
 

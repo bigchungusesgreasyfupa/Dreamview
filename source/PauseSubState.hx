@@ -33,15 +33,10 @@ class PauseSubState extends MusicBeatSubstate
 	public function new(x:Float, y:Float)
 	{
 		super();
-
-		if (PlayState.instance.useVideo)
-		{
-			menuItems.remove("Resume");
-			if (GlobalVideo.get().playing)
-				GlobalVideo.get().pause();
-		}
-
-		pauseMusic = new FlxSound().loadEmbedded(Paths.music('breakfast'), true, true);
+		
+		pauseMusic = new FlxSound().load(Paths.music('breakfast'));
+		pauseMusic.looped = true;
+		pauseMusic.autoDestroy = true;
 		pauseMusic.volume = 0;
 		pauseMusic.play(false, FlxG.random.int(0, Std.int(pauseMusic.length / 2)));
 
@@ -105,9 +100,6 @@ class PauseSubState extends MusicBeatSubstate
 			pauseMusic.volume += 0.01 * elapsed;
 
 		super.update(elapsed);
-
-		if (PlayState.instance.useVideo)
-			menuItems.remove('Resume');
 
 		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
 
@@ -210,17 +202,13 @@ class PauseSubState extends MusicBeatSubstate
 				case "Restart Song":
 					if (PlayState.instance.useVideo)
 					{
-						GlobalVideo.get().stop();
-						PlayState.instance.remove(PlayState.instance.videoSprite);
-						PlayState.instance.removedVideo = true;
+						PlayState.instance.removeVideoSprite();
 					}
 					FlxG.resetState();
 				case "Exit to menu":
 					if (PlayState.instance.useVideo)
 					{
-						GlobalVideo.get().stop();
-						PlayState.instance.remove(PlayState.instance.videoSprite);
-						PlayState.instance.removedVideo = true;
+						PlayState.instance.removeVideoSprite();
 					}
 					if(PlayState.loadRep)
 					{
