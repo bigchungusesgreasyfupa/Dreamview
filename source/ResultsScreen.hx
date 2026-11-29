@@ -2,7 +2,7 @@ package;
 
 import openfl.geom.Matrix;
 import openfl.display.BitmapData;
-import flixel.system.FlxSound;
+import flixel.sound.FlxSound;
 import flixel.util.FlxAxes;
 import flixel.FlxSubState;
 import Options.Option;
@@ -18,7 +18,6 @@ import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
-import io.newgrounds.NG;
 import lime.app.Application;
 import lime.utils.Assets;
 import flixel.math.FlxMath;
@@ -193,10 +192,10 @@ class ResultsScreen extends FlxSubState
             if (PlayState.isStoryMode)
             {
                 FlxG.sound.playMusic(Paths.music('freakyMenu'));
-                FlxG.switchState(new MainMenuState());
+                FlxG.switchState(()->new MainMenuState());
             }
             else
-                FlxG.switchState(new FreeplayState());
+                FlxG.switchState(()->new FreeplayState());
         }
 
         if (FlxG.keys.justPressed.F1)
@@ -234,7 +233,7 @@ class ResultsScreen extends FlxSubState
             PlayState.isStoryMode = false;
             PlayState.storyDifficulty = PlayState.rep.replay.songDiff;
             PlayState.storyWeek = 0;
-            LoadingState.loadAndSwitchState(new PlayState());
+            LoadingState.loadAndSwitchState(()->new PlayState());
         }
 
         if (FlxG.keys.justPressed.F2 )
@@ -270,7 +269,7 @@ class ResultsScreen extends FlxSubState
             PlayState.isStoryMode = false;
             PlayState.storyDifficulty = PlayState.storyDifficulty;
             PlayState.storyWeek = 0;
-            LoadingState.loadAndSwitchState(new PlayState());
+            LoadingState.loadAndSwitchState(()->new PlayState());
         }
 
 		super.update(elapsed);

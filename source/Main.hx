@@ -9,9 +9,10 @@ import flixel.FlxGame;
 import flixel.FlxState;
 import openfl.Assets;
 import openfl.Lib;
-import openfl.display.FPS;
 import openfl.display.Sprite;
 import openfl.events.Event;
+
+import debug.DebugDisplay;
 
 class Main extends Sprite
 {
@@ -76,16 +77,17 @@ class Main extends Sprite
 		}
 
 		#if cpp
-		initialState = Caching;
-		game = new FlxGame(gameWidth, gameHeight, initialState, zoom, framerate, framerate, skipSplash, startFullscreen);
+		// FUCK YOUR CACHING. WE DO IT OUR WAY. (reminder to make caching system lmao)
+	//	initialState = Caching;
+		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
 		#else
-		game = new FlxGame(gameWidth, gameHeight, initialState, zoom, framerate, framerate, skipSplash, startFullscreen);
+		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
 		#end
 		addChild(game);
 		
 		#if !mobile
-		fpsCounter = new FPS(10, 3, 0xFFFFFF);
-		addChild(fpsCounter);
+		debugDisplay = new DebugDisplay(10, 3, 0xFFFFFF);
+		addChild(debugDisplay);
 		toggleFPS(FlxG.save.data.fps);
 
 		#end
@@ -93,15 +95,15 @@ class Main extends Sprite
 
 	var game:FlxGame;
 
-	var fpsCounter:FPS;
+	var debugDisplay:DebugDisplay;
 
 	public function toggleFPS(fpsEnabled:Bool):Void {
-		fpsCounter.visible = fpsEnabled;
+		debugDisplay.visible = fpsEnabled;
 	}
 
 	public function changeFPSColor(color:FlxColor)
 	{
-		fpsCounter.textColor = color;
+		debugDisplay.textColor = color;
 	}
 
 	public function setFPSCap(cap:Float)
@@ -116,6 +118,6 @@ class Main extends Sprite
 
 	public function getFPS():Float
 	{
-		return fpsCounter.currentFPS;
+		return debugDisplay.currentFPS;
 	}
 }
