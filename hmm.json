@@ -1,0 +1,28 @@
+{
+	"dependencies": [
+		{
+			"name": "flixel",
+			"type": "git",
+			"url": "https://github.com/FunkinCrew/flixel.git"
+		},
+		{
+			"name": "flixel-addons",
+			"type": "git",
+			"url": "https://github.com/FunkinCrew/flixel-addons.git"
+		},
+		{
+			"name": "flixel-ui",
+			"type": "haxelib"
+		},
+		{
+			"name": "polymod",
+			"type": "git",
+			"url": "https://github.com/FunkinCrew/polymod.git"
+		},
+		{
+			"name": "hxvlc",
+			"type": "git",
+			"url": "https://github.com/MAJigsaw77/hxvlc.git"
+		}
+	]
+}

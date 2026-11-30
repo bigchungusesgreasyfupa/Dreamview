@@ -97,24 +97,22 @@
 	<assets path="assets/fonts" embed='false'/>
 	<!-- _______________________________ Libraries ______________________________ -->
 
-	<haxelib name="flixel" />
-	<haxedev set='webgl' />
+	<!--Fun flixel things!-->
+	<haxelib name="flixel"/>
+	<haxelib name="flixel-addons"/>
+	<haxelib name="flixel-ui"/>
+	<!--Note, these need funkin crew forks!-->
+	
+	<haxedev set='webgl'/>
 
-	<!--In case you want to use the addons package-->
-	<haxelib name="flixel-addons" />
-	<haxelib name="hscript" />
-
-	<haxelib name="actuate" />
+	<haxelib name="polymod"/>
 	
 	<section if="cpp">
 		<haxelib name="hxvlc" if="desktop || mobile" />
 	</section>
 
-	<!--In case you want to use the ui package-->
-	<haxelib name="flixel-ui"/>
-
-	<haxelib name="discord_rpc" if="windows"/>
-	<haxelib name="linc_luajit" if="windows"/>
+	<haxelib name="discord_rpc" if="desktop"/>
+	<haxelib name="linc_luajit" if="desktop || mobile"/>
 
 	<!-- ______________________________ Haxedefines _____________________________ -->
 
@@ -139,7 +137,6 @@
 	<icon path="art/icon256.png" size='256'/>
 	<icon path="art/icon512.png" size='512'/>
 	<icon path="art/iconOG.png" />
-
 
 	<!-- <haxedef name="SKIP_TO_PLAYSTATE" if="debug" /> -->
 </project>
