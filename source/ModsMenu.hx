@@ -1,0 +1,3 @@
+class ModsMenu extends FlxSubState
+{
+}

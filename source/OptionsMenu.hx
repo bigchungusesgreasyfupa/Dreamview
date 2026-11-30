@@ -66,7 +66,7 @@ class OptionsMenu extends MusicBeatState
 		
 		#if polymod
 		new OptionCategory("Mods", [
-			
+			new ModOption()
 		])
 	];
 

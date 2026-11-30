@@ -72,8 +72,6 @@ class Option
 	public function right():Bool { return throw "stub!"; }
 }
 
-
-
 class DFJKOption extends Option
 {
 	private var controls:Controls;
@@ -696,5 +694,24 @@ class CamZoomOption extends Option
 	private override function updateDisplay():String
 	{
 		return "Camera Zoom " + (!FlxG.save.data.camzoom ? "off" : "on");
+	}
+}
+
+class ModOption extends Option
+{
+	public function new()
+	{
+		super();
+	}
+
+	public override function press():Bool
+	{
+		OptionsMenu.instance.openSubState(new ModsMenu());
+		return false;
+	}
+
+	private override function updateDisplay():String
+	{
+		return "Mods";
 	}
 }
