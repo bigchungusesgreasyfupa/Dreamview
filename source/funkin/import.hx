@@ -1,4 +1,7 @@
 import flixel.*;
+import flixel.util.*;
+import flixel.tweens.*;
+import flixel.sound.FlxSound;
 
 import funkin.game.*;
 
