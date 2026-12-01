@@ -75,8 +75,7 @@ class Main extends Sprite
 		}
 
 		#if cpp
-		// FUCK YOUR CACHING. WE DO IT OUR WAY. (reminder to make caching system lmao)
-	//	initialState = Caching;
+		// TODO: make new caching system
 		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
 		#else
 		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
