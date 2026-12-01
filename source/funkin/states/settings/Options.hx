@@ -401,10 +401,10 @@ class FPSCapOption extends Option
 	}
 	
 	override function right():Bool {
-		if (FlxG.save.data.fpsCap >= 290)
+		if (FlxG.save.data.fpsCap >= 1000)
 		{
-			FlxG.save.data.fpsCap = 290;
-			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(290);
+			FlxG.save.data.fpsCap = 1000;
+			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(1000);
 		}
 		else
 			FlxG.save.data.fpsCap = FlxG.save.data.fpsCap + 10;
@@ -673,24 +673,5 @@ class CamZoomOption extends Option
 	private override function updateDisplay():String
 	{
 		return "Camera Zoom " + (!FlxG.save.data.camzoom ? "off" : "on");
-	}
-}
-
-class ModOption extends Option
-{
-	public function new()
-	{
-		super();
-	}
-
-	public override function press():Bool
-	{
-		OptionsMenu.instance.openSubState(new ModsMenu());
-		return false;
-	}
-
-	private override function updateDisplay():String
-	{
-		return "Mods";
 	}
 }
