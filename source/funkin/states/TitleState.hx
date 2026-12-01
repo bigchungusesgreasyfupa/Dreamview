@@ -1,4 +1,4 @@
-package;
+package funkin.states;
 
 #if sys
 import smTools.SMFile;
@@ -25,10 +25,6 @@ import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 import lime.app.Application;
 import openfl.Assets;
-
-#if windows
-import Discord.DiscordClient;
-#end
 
 #if cpp
 import sys.thread.Thread;
@@ -58,15 +54,6 @@ class TitleState extends MusicBeatState
 		}
 		
 		PlayerSettings.init();
-
-		#if windows
-		DiscordClient.initialize();
-
-		Application.current.onExit.add (function (exitCode) {
-			DiscordClient.shutdown();
-		 });
-		 
-		#end
 
 		curWacky = FlxG.random.getObject(getIntroTextShit());
 

@@ -1,12 +1,9 @@
-package;
+package funkin.states;
 
-#if windows
-import Discord.DiscordClient;
-#end
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import openfl.Lib;
-import Conductor.BPMChangeEvent;
+import funkin.system.Conductor.BPMChangeEvent;
 import flixel.FlxG;
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.addons.ui.FlxUIState;

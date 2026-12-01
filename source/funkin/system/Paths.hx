@@ -1,4 +1,4 @@
-package;
+package funkin.system;
 
 import flixel.FlxG;
 import flixel.graphics.frames.FlxAtlasFrames;

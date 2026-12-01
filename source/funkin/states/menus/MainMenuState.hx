@@ -1,7 +1,7 @@
-package;
+package funkin.states.menus;
 
 import flixel.input.gamepad.FlxGamepad;
-import Controls.KeyboardScheme;
+import funkin.system.Controls.KeyboardScheme;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;
@@ -14,10 +14,6 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 import lime.app.Application;
-
-#if windows
-import Discord.DiscordClient;
-#end
 
 using StringTools;
 
@@ -48,11 +44,6 @@ class MainMenuState extends MusicBeatState
 
 	override function create()
 	{
-		#if windows
-		// Updating Discord Rich Presence
-		DiscordClient.changePresence("In the Menus", null);
-		#end
-
 		if (!FlxG.sound.music.playing)
 		{
 			FlxG.sound.playMusic(Paths.music('freakyMenu'));

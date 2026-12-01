@@ -1,4 +1,4 @@
-package;
+package funkin.system;
 
 class GameDimensions
 {

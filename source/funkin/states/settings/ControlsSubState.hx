@@ -1,4 +1,4 @@
-package;
+package funkin.states.settings;
 
 import flixel.FlxSprite;
 import flixel.FlxSubState;

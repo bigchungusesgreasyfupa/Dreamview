@@ -1,3 +1,5 @@
+package funkin.game;
+
 class PlayStateChangeables
 {
     public static var useDownscroll:Bool;

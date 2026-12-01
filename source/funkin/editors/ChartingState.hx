@@ -1,11 +1,11 @@
-package;
+package funkin.editors;
 
 import flixel.FlxCamera;
 import flixel.addons.ui.FlxUIText;
 import haxe.zip.Writer;
-import Conductor.BPMChangeEvent;
-import Section.SwagSection;
-import Song.SwagSong;
+import funkin.system.Conductor.BPMChangeEvent;
+import funkin.system.Section.SwagSection;
+import funkin.system.Song.SwagSong;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.addons.display.FlxGridOverlay;

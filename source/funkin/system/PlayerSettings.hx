@@ -1,12 +1,10 @@
-package;
+package funkin.system;
 
-import Controls;
+import funkin.system.Controls;
 import flixel.FlxCamera;
 import flixel.FlxG;
 import flixel.util.FlxSignal;
 
-// import ui.DeviceManager;
-// import props.Player;
 class PlayerSettings
 {
 	static public var numPlayers(default, null) = 0;
@@ -76,8 +74,6 @@ class PlayerSettings
 
 			player2.controls.addDefaultGamepad(1);
 		}
-
-		// DeviceManager.init();
 	}
 
 	static public function reset()

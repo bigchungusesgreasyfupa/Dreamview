@@ -1,4 +1,4 @@
-package;
+package funkin.game;
 
 import flixel.addons.effects.FlxSkewedSprite;
 import flixel.FlxG;
@@ -6,7 +6,7 @@ import flixel.FlxSprite;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.math.FlxMath;
 import flixel.util.FlxColor;
-import PlayState;
+import funkin.game.PlayState;
 
 using StringTools;
 

@@ -1,3 +1,5 @@
+package funkin.system.utils;
+
 class EtternaFunctions
 {
     // erf constants

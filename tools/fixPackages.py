@@ -1,32 +1,44 @@
 from pathlib import Path
-import os
-import subprocess
+
+# OKAY THIS IS REALLY BADLY MADE I DONT USE PYTHON A LOT SO IM NOT THE BEST AT IT OKAY JSJDSKSJK -Bug
 
 src = Path("source")
 
 def main():
-    # clearing the terminal before running because of my ocd lol -Bug
-    subprocess.run('cls' if os.name == 'nt' else 'clear', shell=True)
-
     files = find_hx_files(src)
 
+    # loop through found files
     for path in files:
-        with open(files[1], "r") as file:
-            content = file.read()
+        # open file for reading and writing
+        with open(path, "r+", encoding="utf-8") as file:
+            while True:
+                # save stream position
+                pkg_pos = file.tell()
+                
+                line = file.readline()
+                if line == "":
+                    break
+                
+                if line.startswith("package"):
+                    content = file.read()
+                    file.seek(pkg_pos)
 
-            package_line = content.find("package")
+                    pkg_name = (" " + str(path).removeprefix(f"source\\") \
+                        .replace("\\", "/") \
+                        .removesuffix(f"/{path.name}") \
+                        .replace("/", "."))
 
-    #        print(content)
+                    if pkg_name == f" {path.name}":
+                        pkg_name = ""
+                        
+                    pkg_name = f"package{pkg_name};"
 
-    for _path in files:
-        path = str(_path)
-        pkg_name = path.removeprefix(f"{src.name}\\") \
-            .replace("\\", "/") \
-            .removesuffix(f"/{_path.name}") \
-
-        print(pkg_name)
-        #print(str(_path.with_suffix("")).removeprefix(src.name).strip("\\").replace("\\", "/").removesuffix(_path.name))
-
+                    if line.strip() != pkg_name:
+                        file.write(f"{pkg_name}\n{content}")
+                        file.truncate()
+                    
+                    break
+            
 def find_hx_files(dir: Path):
     """ Loops through a given directory and its subdirectories to find Haxe files. """
 

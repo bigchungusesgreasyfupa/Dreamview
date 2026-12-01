@@ -1,3 +1,5 @@
+package funkin.system.utils;
+
 import flixel.math.FlxMath;
 
 class HelperFunctions

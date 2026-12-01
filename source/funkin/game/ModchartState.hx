@@ -1,3 +1,5 @@
+package funkin.game;
+
 // this file is for modchart things, this is to declutter playstate.hx
 
 // Lua

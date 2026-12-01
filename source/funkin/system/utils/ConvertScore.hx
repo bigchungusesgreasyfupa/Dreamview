@@ -1,3 +1,5 @@
+package funkin.system.utils;
+
 class ConvertScore
 {
     public static function convertScore(noteDiff:Float):Int

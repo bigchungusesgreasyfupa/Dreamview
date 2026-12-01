@@ -1,11 +1,11 @@
-package;
+package funkin.states;
 
 import flixel.input.gamepad.FlxGamepad;
 import openfl.Lib;
 #if windows
 import llua.Lua;
 #end
-import Controls.Control;
+import funkin.system.Controls.Control;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;
@@ -210,13 +210,6 @@ class PauseSubState extends MusicBeatSubstate
 					{
 						PlayState.instance.removeVideoSprite();
 					}
-					if(PlayState.loadRep)
-					{
-						FlxG.save.data.botplay = false;
-						FlxG.save.data.scrollSpeed = 1;
-						FlxG.save.data.downscroll = false;
-					}
-					PlayState.loadRep = false;
 					#if windows
 					if (PlayState.luaModchart != null)
 					{

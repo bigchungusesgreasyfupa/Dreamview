@@ -1,4 +1,4 @@
-package;
+package funkin.editors;
 
 import flixel.FlxG;
 import flixel.FlxObject;

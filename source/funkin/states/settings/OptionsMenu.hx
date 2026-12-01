@@ -1,11 +1,11 @@
-package;
+package funkin.states.settings;
 
 import flixel.input.gamepad.FlxGamepad;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import openfl.Lib;
-import Options;
-import Controls.Control;
+import funkin.states.settings.Options;
+import funkin.system.Controls.Control;
 import flash.text.TextField;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -67,6 +67,7 @@ class OptionsMenu extends MusicBeatState
 		new OptionCategory("Mods", [
 			new ModOption()
 		])
+		#end
 	];
 
 	public var acceptInput:Bool = true;

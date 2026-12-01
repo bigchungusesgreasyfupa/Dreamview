@@ -1,9 +1,9 @@
-package;
+package funkin.states.settings;
 
 import lime.app.Application;
 import lime.system.DisplayMode;
 import flixel.util.FlxColor;
-import Controls.KeyboardScheme;
+import funkin.system.Controls.KeyboardScheme;
 import flixel.FlxG;
 import openfl.display.FPS;
 import openfl.Lib;

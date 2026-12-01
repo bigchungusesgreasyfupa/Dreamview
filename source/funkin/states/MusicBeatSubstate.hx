@@ -1,6 +1,6 @@
-package;
+package funkin.states;
 
-import Conductor.BPMChangeEvent;
+import funkin.system.Conductor.BPMChangeEvent;
 import flixel.FlxG;
 import flixel.FlxSubState;
 
