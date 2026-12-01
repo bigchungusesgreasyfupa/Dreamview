@@ -1,14 +1,20 @@
 {
 	"dependencies": [
 		{
-			"name": "flixel",
-			"type": "git",
-			"url": "https://github.com/FunkinCrew/flixel.git"
+			"name": "lime",
+			"type": "haxelib"
+		},
+		{
+			"name": "openfl",
+			"type": "haxelib",
+		},
+		{
+			"name": "flixel"
+			"type": "haxelib"
 		},
 		{
 			"name": "flixel-addons",
-			"type": "git",
-			"url": "https://github.com/FunkinCrew/flixel-addons.git"
+			"type": "haxelib"
 		},
 		{
 			"name": "flixel-ui",
@@ -23,6 +29,25 @@
 			"name": "hxvlc",
 			"type": "git",
 			"url": "https://github.com/MAJigsaw77/hxvlc.git"
+		},
+		{
+			"name": "discord_rpc",
+			"type": "git",
+			"url": "https://github.com/Aidan63/linc_discord-rpc.git"
+		},
+		{
+			"name": "linc_luajit",
+			"type": "haxelib"
+		},
+		{
+			"name": "jsonpath",
+			"type": "git",
+			"url": "https://github.com/EliteMasterEric/jsonpath.git"
+		},
+		{
+			"name": "thx.core",
+			"type": "git",
+			"url": "https://github.com/fponticelli/thx.core.git"
 		}
 	]
 }
