@@ -64,7 +64,9 @@ class OptionsMenu extends MusicBeatState
 		]),
 		
 		#if polymod
-		new OptionCategory("Mods", [new RainbowFPSOption("Make the FPS Counter Rainbow")])
+		new OptionCategory("Mods", [
+			new FillerOption("Please select a category")
+		])
 		#end
 	];
 
@@ -100,7 +102,7 @@ class OptionsMenu extends MusicBeatState
 			// DONT PUT X IN THE FIRST PARAMETER OF new ALPHABET() !!
 		}
 
-		currentDescription = "none";
+		currentDescription = "Please select a category";
 
 		versionShit = new FlxText(5, FlxG.height + 40, 0, "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription, 12);
 		versionShit.scrollFactor.set();

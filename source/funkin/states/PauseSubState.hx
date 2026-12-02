@@ -2,7 +2,7 @@ package funkin.states;
 
 import flixel.input.gamepad.FlxGamepad;
 import openfl.Lib;
-#if windows
+#if (desktop || mobile)
 import llua.Lua;
 #end
 import funkin.system.Controls.Control;
@@ -210,15 +210,21 @@ class PauseSubState extends MusicBeatSubstate
 					{
 						PlayState.instance.removeVideoSprite();
 					}
-					#if windows
+					#if desktop
+					if (PlayState.luaModchart != null)
+					{
+						PlayState.luaModchart.die();
+						PlayState.luaModchart = null;
+					}
+					#elseif mobile
 					if (PlayState.luaModchart != null)
 					{
 						PlayState.luaModchart.die();
 						PlayState.luaModchart = null;
 					}
 					#end
-					if (FlxG.save.data.fpsCap > 290)
-						(cast (Lib.current.getChildAt(0), Main)).setFPSCap(290);
+					if (FlxG.save.data.fpsCap > 1000)
+						(cast (Lib.current.getChildAt(0), Main)).setFPSCap(1000);
 					
 					FlxG.switchState(()->new MainMenuState());
 			}

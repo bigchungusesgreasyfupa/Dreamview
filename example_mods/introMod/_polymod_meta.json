@@ -1,0 +1,12 @@
+{
+	"title":"Intro Mod",
+	"description":"Basic mod template for Dreamview",
+	"contributors": [
+		{
+			"name": "You",
+			"role": "Developer"
+		}
+	],
+	"api_version":"0.1.0",
+	"mod_version":"1.0.0-alpha"
+}
