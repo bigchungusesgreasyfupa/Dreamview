@@ -1788,7 +1788,7 @@ class PlayState extends MusicBeatState
 			icon.centerOrigin();
 			icon.centerOffsets();
 
-			icon.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01) - (icon == iconP1 ? iconOffset : (iconP2.width + iconOffset)));
+			icon.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01) - (icon == iconP1 ? iconOffset : (iconP2.width - iconOffset)));
 			icon.y = healthBar.y - (icon.height / 2);
 		}
 
