@@ -24,7 +24,7 @@ class MusicBeatState extends FlxUIState
 
 	override function create()
 	{
-		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(FlxG.save.data.fpsCap);
+		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(GameSettings.settings.fpsCap);
 
 		if (transIn != null)
 			trace('reg ' + transIn.region);
@@ -56,7 +56,7 @@ class MusicBeatState extends FlxUIState
 		if (oldStep != curStep && curStep > 0)
 			stepHit();
 
-		if (FlxG.save.data.fpsRain && skippedFrames >= 6)
+		if (GameSettings.settings.fpsRain && skippedFrames >= 6)
 			{
 				if (currentColor >= array.length)
 					currentColor = 0;
@@ -67,8 +67,8 @@ class MusicBeatState extends FlxUIState
 			else
 				skippedFrames++;
 
-		if ((cast (Lib.current.getChildAt(0), Main)).getFPSCap != FlxG.save.data.fpsCap && FlxG.save.data.fpsCap <= 290)
-			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(FlxG.save.data.fpsCap);
+		if ((cast (Lib.current.getChildAt(0), Main)).getFPSCap() != GameSettings.settings.fpsCap && GameSettings.settings.fpsCap <= 290)
+			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(GameSettings.settings.fpsCap);
 
 		super.update(elapsed);
 	}

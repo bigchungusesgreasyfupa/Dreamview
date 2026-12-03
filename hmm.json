@@ -6,10 +6,10 @@
 		},
 		{
 			"name": "openfl",
-			"type": "haxelib",
+			"type": "haxelib"
 		},
 		{
-			"name": "flixel"
+			"name": "flixel",
 			"type": "haxelib"
 		},
 		{
@@ -19,11 +19,6 @@
 		{
 			"name": "flixel-ui",
 			"type": "haxelib"
-		},
-		{
-			"name": "polymod",
-			"type": "git",
-			"url": "https://github.com/FunkinCrew/polymod.git"
 		},
 		{
 			"name": "hxvlc",
@@ -41,13 +36,31 @@
 		},
 		{
 			"name": "jsonpath",
+			"type": "haxelib",
+			"version": "1.1.0"
+		},
+		{
+			"name": "jsonpatch",
+			"type": "haxelib",
+			"version": "1.1.0"
+		},
+		{
+			"name": "polymod",
 			"type": "git",
-			"url": "https://github.com/EliteMasterEric/jsonpath.git"
+			"ref": "acfdc2e26722f20339a2bc0cc8cd7dd5fe0c6b5e",
+			"url": "https://github.com/FunkinCrew/polymod"
 		},
 		{
 			"name": "thx.core",
 			"type": "git",
-			"url": "https://github.com/fponticelli/thx.core.git"
+			"ref": "2bf2b992e06159510f595554e6b952e47922f128",
+			"url": "https://github.com/fponticelli/thx.core"
+		},
+		{
+			"name": "thx.semver",
+			"type": "git",
+			"ref": "bdb191fe7cf745c02a980749906dbf22719e200b",
+			"url": "https://github.com/fponticelli/thx.semver"
 		}
 	]
 }

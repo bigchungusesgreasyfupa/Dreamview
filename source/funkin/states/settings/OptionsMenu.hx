@@ -104,7 +104,7 @@ class OptionsMenu extends MusicBeatState
 
 		currentDescription = "Please select a category";
 
-		versionShit = new FlxText(5, FlxG.height + 40, 0, "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription, 12);
+		versionShit = new FlxText(5, FlxG.height + 40, 0, "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription, 12);
 		versionShit.scrollFactor.set();
 		versionShit.setFormat("VCR OSD Mono", 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		
@@ -200,42 +200,42 @@ class OptionsMenu extends MusicBeatState
 					if (FlxG.keys.pressed.SHIFT)
 					{
 						if (FlxG.keys.justPressed.RIGHT)
-							FlxG.save.data.offset += 0.1;
+							GameSettings.settings.offset += 0.1;
 						else if (FlxG.keys.justPressed.LEFT)
-							FlxG.save.data.offset -= 0.1;
+							GameSettings.settings.offset -= 0.1;
 					}
 					else if (FlxG.keys.pressed.RIGHT)
-						FlxG.save.data.offset += 0.1;
+						GameSettings.settings.offset += 0.1;
 					else if (FlxG.keys.pressed.LEFT)
-						FlxG.save.data.offset -= 0.1;
+						GameSettings.settings.offset -= 0.1;
 					
-					versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription;
+					versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription;
 				}
 				if (currentSelectedCat.getOptions()[curSelected].getAccept())
 					versionShit.text =  currentSelectedCat.getOptions()[curSelected].getValue() + " - Description - " + currentDescription;
 				else
-					versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription;
+					versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription;
 			}
 			else
 			{
 				if (FlxG.keys.pressed.SHIFT)
 				{
 					if (FlxG.keys.justPressed.RIGHT)
-						FlxG.save.data.offset += 0.1;
+						GameSettings.settings.offset += 0.1;
 					else if (FlxG.keys.justPressed.LEFT)
-						FlxG.save.data.offset -= 0.1;
+						GameSettings.settings.offset -= 0.1;
 				}
 				else if (FlxG.keys.pressed.RIGHT)
-					FlxG.save.data.offset += 0.1;
+					GameSettings.settings.offset += 0.1;
 				else if (FlxG.keys.pressed.LEFT)
-					FlxG.save.data.offset -= 0.1;
+					GameSettings.settings.offset -= 0.1;
 				
-				versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription;
+				versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription;
 			}
 		
 
 			if (controls.RESET)
-					FlxG.save.data.offset = 0;
+					GameSettings.settings.offset = 0;
 
 			if (controls.ACCEPT)
 			{
@@ -265,6 +265,7 @@ class OptionsMenu extends MusicBeatState
 				changeSelection();
 			}
 		}
+		
 		FlxG.save.flush();
 	}
 
@@ -290,10 +291,10 @@ class OptionsMenu extends MusicBeatState
 			if (currentSelectedCat.getOptions()[curSelected].getAccept())
 				versionShit.text =  currentSelectedCat.getOptions()[curSelected].getValue() + " - Description - " + currentDescription;
 			else
-				versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription;
+				versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription;
 		}
 		else
-			versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(FlxG.save.data.offset,2) + " - Description - " + currentDescription;
+			versionShit.text = "Offset (Left, Right, Shift for slow): " + HelperFunctions.truncateFloat(GameSettings.settings.offset,2) + " - Description - " + currentDescription;
 		// selector.y = (70 * curSelected) + 30;
 
 		var bullShit:Int = 0;
@@ -312,5 +313,12 @@ class OptionsMenu extends MusicBeatState
 				// item.setGraphicSize(Std.int(item.width));
 			}
 		}
+	}
+	
+	override function destroy():Void
+	{
+		GameSettings.saveSettings();
+		
+		super.destroy();
 	}
 }

@@ -104,7 +104,7 @@ class CpuStrums extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.cpuStrums = !FlxG.save.data.cpuStrums;
+		GameSettings.settings.cpuStrums = !GameSettings.settings.cpuStrums;
 		
 		display = updateDisplay();
 		return true;
@@ -112,7 +112,7 @@ class CpuStrums extends Option
 
 	private override function updateDisplay():String
 	{
-		return  FlxG.save.data.cpuStrums ? "Light CPU Strums" : "CPU Strums stay static";
+		return  GameSettings.settings.cpuStrums ? "Light CPU Strums" : "CPU Strums stay static";
 	}
 
 }
@@ -127,14 +127,14 @@ class DownscrollOption extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.downscroll = !FlxG.save.data.downscroll;
+		GameSettings.settings.downscroll = !GameSettings.settings.downscroll;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return FlxG.save.data.downscroll ? "Downscroll" : "Upscroll";
+		return GameSettings.settings.downscroll ? "Downscroll" : "Upscroll";
 	}
 }
 
@@ -148,14 +148,14 @@ class GhostTapOption extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.ghost = !FlxG.save.data.ghost;
+		GameSettings.settings.ghost = !GameSettings.settings.ghost;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return FlxG.save.data.ghost ? "Ghost Tapping" : "No Ghost Tapping";
+		return GameSettings.settings.ghost ? "Ghost Tapping" : "No Ghost Tapping";
 	}
 }
 
@@ -168,14 +168,14 @@ class AccuracyOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.accuracyDisplay = !FlxG.save.data.accuracyDisplay;
+		GameSettings.settings.accuracyDisplay = !GameSettings.settings.accuracyDisplay;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Accuracy " + (!FlxG.save.data.accuracyDisplay ? "off" : "on");
+		return "Accuracy " + (!GameSettings.settings.accuracyDisplay ? "off" : "on");
 	}
 }
 
@@ -188,14 +188,14 @@ class SongPositionOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.songPosition = !FlxG.save.data.songPosition;
+		GameSettings.settings.songPosition = !GameSettings.settings.songPosition;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Song Position " + (!FlxG.save.data.songPosition ? "off" : "on");
+		return "Song Position " + (!GameSettings.settings.songPosition ? "off" : "on");
 	}
 }
 
@@ -208,14 +208,14 @@ class DistractionsAndEffectsOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.distractions = !FlxG.save.data.distractions;
+		GameSettings.settings.distractions = !GameSettings.settings.distractions;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Distractions " + (!FlxG.save.data.distractions ? "off" : "on");
+		return "Distractions " + (!GameSettings.settings.distractions ? "off" : "on");
 	}
 }
 
@@ -228,14 +228,14 @@ class ResetButtonOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.resetButton = !FlxG.save.data.resetButton;
+		GameSettings.settings.resetButton = !GameSettings.settings.resetButton;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Reset Button " + (!FlxG.save.data.resetButton ? "off" : "on");
+		return "Reset Button " + (!GameSettings.settings.resetButton ? "off" : "on");
 	}
 }
 
@@ -248,14 +248,14 @@ class FlashingLightsOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.flashing = !FlxG.save.data.flashing;
+		GameSettings.settings.flashing = !GameSettings.settings.flashing;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Flashing Lights " + (!FlxG.save.data.flashing ? "off" : "on");
+		return "Flashing Lights " + (!GameSettings.settings.flashing ? "off" : "on");
 	}
 }
 
@@ -268,14 +268,14 @@ class ShowInput extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.inputShow = !FlxG.save.data.inputShow;
+		GameSettings.settings.inputShow = !GameSettings.settings.inputShow;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return (FlxG.save.data.inputShow ? "Extended Score Info" : "Minimalized Info");
+		return (GameSettings.settings.inputShow ? "Extended Score Info" : "Minimalized Info");
 	}
 }
 
@@ -307,7 +307,7 @@ class Judgement extends Option
 			return false;
 
 		Conductor.safeFrames -= 1;
-		FlxG.save.data.frames = Conductor.safeFrames;
+		GameSettings.settings.frames = Conductor.safeFrames;
 
 		Conductor.recalculateTimings();
 		return false;
@@ -328,7 +328,7 @@ class Judgement extends Option
 			return false;
 
 		Conductor.safeFrames += 1;
-		FlxG.save.data.frames = Conductor.safeFrames;
+		GameSettings.settings.frames = Conductor.safeFrames;
 
 		Conductor.recalculateTimings();
 		return true;
@@ -345,15 +345,15 @@ class FPSOption extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.fps = !FlxG.save.data.fps;
-		(cast (Lib.current.getChildAt(0), Main)).toggleFPS(FlxG.save.data.fps);
+		GameSettings.settings.fps = !GameSettings.settings.fps;
+		(cast (Lib.current.getChildAt(0), Main)).toggleFPS(GameSettings.settings.fps);
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "FPS Counter " + (!FlxG.save.data.fps ? "off" : "on");
+		return "FPS Counter " + (!GameSettings.settings.fps ? "off" : "on");
 	}
 }
 
@@ -367,14 +367,14 @@ class ScoreScreen extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.scoreScreen = !FlxG.save.data.scoreScreen;
+		GameSettings.settings.scoreScreen = !GameSettings.settings.scoreScreen;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return (FlxG.save.data.scoreScreen ? "Show Score Screen" : "No Score Screen");
+		return (GameSettings.settings.scoreScreen ? "Show Score Screen" : "No Score Screen");
 	}
 }
 
@@ -401,33 +401,33 @@ class FPSCapOption extends Option
 	}
 	
 	override function right():Bool {
-		if (FlxG.save.data.fpsCap >= 1000)
+		if (GameSettings.settings.fpsCap >= 1000)
 		{
-			FlxG.save.data.fpsCap = 1000;
+			GameSettings.settings.fpsCap = 1000;
 			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(1000);
 		}
 		else
-			FlxG.save.data.fpsCap = FlxG.save.data.fpsCap + 10;
-		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(FlxG.save.data.fpsCap);
+			GameSettings.settings.fpsCap = GameSettings.settings.fpsCap + 10;
+		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(GameSettings.settings.fpsCap);
 
 		return true;
 	}
 
 	override function left():Bool {
-		if (FlxG.save.data.fpsCap > 1000)
-			FlxG.save.data.fpsCap = 1000;
-		else if (FlxG.save.data.fpsCap < 60)
-			FlxG.save.data.fpsCap = Application.current.window.displayMode.refreshRate;
+		if (GameSettings.settings.fpsCap > 1000)
+			GameSettings.settings.fpsCap = 1000;
+		else if (GameSettings.settings.fpsCap < 60)
+			GameSettings.settings.fpsCap = Application.current.window.displayMode.refreshRate;
 		else
-			FlxG.save.data.fpsCap = FlxG.save.data.fpsCap - 10;
-		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(FlxG.save.data.fpsCap);
+			GameSettings.settings.fpsCap = GameSettings.settings.fpsCap - 10;
+		(cast (Lib.current.getChildAt(0), Main)).setFPSCap(GameSettings.settings.fpsCap);
 		return true;
 	}
 
 	override function getValue():String
 	{
-		return "Current FPS Cap: " + FlxG.save.data.fpsCap + 
-		(FlxG.save.data.fpsCap == Application.current.window.displayMode.refreshRate ? "Hz (Refresh Rate)" : "");
+		return "Current FPS Cap: " + GameSettings.settings.fpsCap + 
+		(GameSettings.settings.fpsCap == Application.current.window.displayMode.refreshRate ? "Hz (Refresh Rate)" : "");
 	}
 }
 
@@ -452,28 +452,28 @@ class ScrollSpeedOption extends Option
 	}
 
 	override function right():Bool {
-		FlxG.save.data.scrollSpeed += 0.1;
+		GameSettings.settings.scrollSpeed += 0.1;
 
-		if (FlxG.save.data.scrollSpeed < 1)
-			FlxG.save.data.scrollSpeed = 1;
+		if (GameSettings.settings.scrollSpeed < 1)
+			GameSettings.settings.scrollSpeed = 1;
 
-		if (FlxG.save.data.scrollSpeed > 4)
-			FlxG.save.data.scrollSpeed = 4;
+		if (GameSettings.settings.scrollSpeed > 4)
+			GameSettings.settings.scrollSpeed = 4;
 		return true;
 	}
 
 	override function getValue():String {
-		return "Current Scroll Speed: " + HelperFunctions.truncateFloat(FlxG.save.data.scrollSpeed,1);
+		return "Current Scroll Speed: " + HelperFunctions.truncateFloat(GameSettings.settings.scrollSpeed,1);
 	}
 
 	override function left():Bool {
-		FlxG.save.data.scrollSpeed -= 0.1;
+		GameSettings.settings.scrollSpeed -= 0.1;
 
-		if (FlxG.save.data.scrollSpeed < 1)
-			FlxG.save.data.scrollSpeed = 1;
+		if (GameSettings.settings.scrollSpeed < 1)
+			GameSettings.settings.scrollSpeed = 1;
 
-		if (FlxG.save.data.scrollSpeed > 4)
-			FlxG.save.data.scrollSpeed = 4;
+		if (GameSettings.settings.scrollSpeed > 4)
+			GameSettings.settings.scrollSpeed = 4;
 
 		return true;
 	}
@@ -490,7 +490,7 @@ class RainbowFPSOption extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.fpsRain = !FlxG.save.data.fpsRain;
+		GameSettings.settings.fpsRain = !GameSettings.settings.fpsRain;
 		(cast (Lib.current.getChildAt(0), Main)).changeFPSColor(FlxColor.WHITE);
 		display = updateDisplay();
 		return true;
@@ -498,7 +498,7 @@ class RainbowFPSOption extends Option
 
 	private override function updateDisplay():String
 	{
-		return "FPS Rainbow " + (!FlxG.save.data.fpsRain ? "off" : "on");
+		return "FPS Rainbow " + (!GameSettings.settings.fpsRain ? "off" : "on");
 	}
 }
 
@@ -512,14 +512,14 @@ class Optimization extends Option
 	
 		public override function press():Bool
 		{
-			FlxG.save.data.optimize = !FlxG.save.data.optimize;
+			GameSettings.settings.optimize = !GameSettings.settings.optimize;
 			display = updateDisplay();
 			return true;
 		}
 	
 		private override function updateDisplay():String
 		{
-			return "Optimization " + (FlxG.save.data.optimize ? "ON" : "OFF");
+			return "Optimization " + (GameSettings.settings.optimize ? "ON" : "OFF");
 		}
 }
 
@@ -533,14 +533,14 @@ class NPSDisplayOption extends Option
 
 	public override function press():Bool
 	{
-		FlxG.save.data.npsDisplay = !FlxG.save.data.npsDisplay;
+		GameSettings.settings.npsDisplay = !GameSettings.settings.npsDisplay;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "NPS Display " + (!FlxG.save.data.npsDisplay ? "off" : "on");
+		return "NPS Display " + (!GameSettings.settings.npsDisplay ? "off" : "on");
 	}
 }
 
@@ -554,14 +554,14 @@ class AccuracyDOption extends Option
 	
 	public override function press():Bool
 	{
-		FlxG.save.data.accuracyMod = FlxG.save.data.accuracyMod == 1 ? 0 : 1;
+		GameSettings.settings.accuracyMod = GameSettings.settings.accuracyMod == 1 ? 0 : 1;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Accuracy Mode: " + (FlxG.save.data.accuracyMod == 0 ? "Accurate" : "Complex");
+		return "Accuracy Mode: " + (GameSettings.settings.accuracyMod == 0 ? "Accurate" : "Complex");
 	}
 }
 
@@ -597,7 +597,7 @@ class WatermarkOption extends Option
 	public override function press():Bool
 	{
 		Main.watermarks = !Main.watermarks;
-		FlxG.save.data.watermark = Main.watermarks;
+		GameSettings.settings.watermark = Main.watermarks;
 		display = updateDisplay();
 		return true;
 	}
@@ -646,14 +646,14 @@ class BotPlay extends Option
 	
 	public override function press():Bool
 	{
-		FlxG.save.data.botplay = !FlxG.save.data.botplay;
-		trace('BotPlay : ' + FlxG.save.data.botplay);
+		GameSettings.settings.botplay = !GameSettings.settings.botplay;
+		trace('BotPlay : ' + GameSettings.settings.botplay);
 		display = updateDisplay();
 		return true;
 	}
 	
 	private override function updateDisplay():String
-		return "BotPlay " + (FlxG.save.data.botplay ? "on" : "off");
+		return "BotPlay " + (GameSettings.settings.botplay ? "on" : "off");
 }
 
 class CamZoomOption extends Option
@@ -665,14 +665,14 @@ class CamZoomOption extends Option
 	}
 	public override function press():Bool
 	{
-		FlxG.save.data.camzoom = !FlxG.save.data.camzoom;
+		GameSettings.settings.cameraZoom = !GameSettings.settings.cameraZoom;
 		display = updateDisplay();
 		return true;
 	}
 
 	private override function updateDisplay():String
 	{
-		return "Camera Zoom " + (!FlxG.save.data.camzoom ? "off" : "on");
+		return "Camera Zoom " + (GameSettings.settings.cameraZoom != true ? "off" : "on");
 	}
 }
 

@@ -378,11 +378,11 @@ class ModchartState
 	
 				setVar("difficulty", PlayState.storyDifficulty);
 				setVar("bpm", Conductor.bpm);
-				setVar("scrollspeed", FlxG.save.data.scrollSpeed != 1 ? FlxG.save.data.scrollSpeed : PlayState.SONG.speed);
-				setVar("fpsCap", FlxG.save.data.fpsCap);
-				setVar("downscroll", FlxG.save.data.downscroll);
-				setVar("flashing", FlxG.save.data.flashing);
-				setVar("distractions", FlxG.save.data.distractions);
+				setVar("scrollspeed", GameSettings.settings.scrollSpeed != 1 ? GameSettings.settings.scrollSpeed : PlayState.SONG.speed);
+				setVar("fpsCap", GameSettings.settings.fpsCap);
+				setVar("downscroll", GameSettings.settings.downscroll);
+				setVar("flashing", GameSettings.settings.flashing);
+				setVar("distractions", GameSettings.settings.distractions);
 	
 				setVar("curStep", 0);
 				setVar("curBeat", 0);

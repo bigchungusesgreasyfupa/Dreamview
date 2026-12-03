@@ -14,6 +14,8 @@ import openfl.events.Event;
 
 import debug.DebugDisplay;
 
+import funkin.system.GameSettings;
+
 class Main extends Sprite
 {
 	var gameWidth:Int = 1280; // Width of the game in pixels (might be less / more in actual pixels depending on your zoom).
@@ -74,6 +76,8 @@ class Main extends Sprite
 			gameHeight = Math.ceil(stageHeight / zoom);
 		}
 
+		// we do this BEFORE making an instance of FlxGame
+		
 		#if cpp
 		// TODO: make new caching system
 		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
@@ -81,7 +85,7 @@ class Main extends Sprite
 		game = new FlxGame(gameWidth, gameHeight, initialState, framerate, framerate, skipSplash, startFullscreen);
 		#end
 		addChild(game);
-		
+				
 		#if !mobile
 		debugDisplay = new DebugDisplay(10, 3, 0xFFFFFF);
 		addChild(debugDisplay);

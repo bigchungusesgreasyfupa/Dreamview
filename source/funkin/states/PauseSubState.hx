@@ -223,7 +223,7 @@ class PauseSubState extends MusicBeatSubstate
 						PlayState.luaModchart = null;
 					}
 					#end
-					if (FlxG.save.data.fpsCap > 1000)
+					if (GameSettings.settings.fpsCap > 1000)
 						(cast (Lib.current.getChildAt(0), Main)).setFPSCap(1000);
 					
 					FlxG.switchState(()->new MainMenuState());

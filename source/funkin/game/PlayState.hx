@@ -212,7 +212,7 @@ class PlayState extends MusicBeatState
 	{
 		instance = this;
 		
-		if (FlxG.save.data.fpsCap > 290)
+		if (GameSettings.settings.fpsCap > 290)
 			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(800);
 		
 		if (FlxG.sound.music != null)
@@ -227,11 +227,11 @@ class PlayState extends MusicBeatState
 		}
 		misses = 0;
 
-		PlayStateChangeables.useDownscroll = FlxG.save.data.downscroll;
-		PlayStateChangeables.safeFrames = FlxG.save.data.frames;
-		PlayStateChangeables.scrollSpeed = FlxG.save.data.scrollSpeed;
-		PlayStateChangeables.botPlay = FlxG.save.data.botplay;
-		PlayStateChangeables.Optimize = FlxG.save.data.optimize;
+		PlayStateChangeables.useDownscroll = GameSettings.settings.downscroll;
+		PlayStateChangeables.safeFrames = GameSettings.settings.frames;
+		PlayStateChangeables.scrollSpeed = GameSettings.settings.scrollSpeed;
+		PlayStateChangeables.botPlay = GameSettings.settings.botplay;
+		PlayStateChangeables.Optimize = GameSettings.settings.optimize;
 
 		// pre lowercasing the song name (create)
 		var songLowercase = StringTools.replace(PlayState.SONG.song, " ", "-").toLowerCase();
@@ -354,7 +354,7 @@ class PlayState extends MusicBeatState
 					add(city);
 
 					phillyCityLights = new FlxTypedGroup<FlxSprite>();
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(phillyCityLights);
 					}
 
@@ -373,7 +373,7 @@ class PlayState extends MusicBeatState
 					add(streetBehind);
 
 					phillyTrain = new FlxSprite(2000, 360).loadGraphic(Paths.image('philly/train','week3'));
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(phillyTrain);
 					}
 
@@ -400,7 +400,7 @@ class PlayState extends MusicBeatState
 					bgLimo.animation.play('drive');
 					bgLimo.scrollFactor.set(0.4, 0.4);
 					add(bgLimo);
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						grpLimoDancers = new FlxTypedGroup<BackgroundDancer>();
 						add(grpLimoDancers);
 	
@@ -444,7 +444,7 @@ class PlayState extends MusicBeatState
 					upperBoppers.scrollFactor.set(0.33, 0.33);
 					upperBoppers.setGraphicSize(Std.int(upperBoppers.width * 0.85));
 					upperBoppers.updateHitbox();
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(upperBoppers);
 					}
 
@@ -469,7 +469,7 @@ class PlayState extends MusicBeatState
 					bottomBoppers.scrollFactor.set(0.9, 0.9);
 					bottomBoppers.setGraphicSize(Std.int(bottomBoppers.width * 1));
 					bottomBoppers.updateHitbox();
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(bottomBoppers);
 					}
 
@@ -483,7 +483,7 @@ class PlayState extends MusicBeatState
 					santa.frames = Paths.getSparrowAtlas('christmas/santa','week5');
 					santa.animation.addByPrefix('idle', 'santa idle in fear', 24, false);
 					santa.antialiasing = true;
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(santa);
 					}
 			}
@@ -567,14 +567,14 @@ class PlayState extends MusicBeatState
 
 					if (songLowercase == 'roses')
 						{
-							if(FlxG.save.data.distractions){
+							if(GameSettings.settings.distractions){
 								bgGirls.getScared();
 							}
 						}
 
 					bgGirls.setGraphicSize(Std.int(bgGirls.width * daPixelZoom));
 					bgGirls.updateHitbox();
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						add(bgGirls);
 					}
 			}
@@ -770,7 +770,7 @@ class PlayState extends MusicBeatState
 			case 'limo':
 				boyfriend.y -= 220;
 				boyfriend.x += 260;
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 					resetFastCar();
 					add(fastCar);
 				}
@@ -787,7 +787,7 @@ class PlayState extends MusicBeatState
 				gf.x += 180;
 				gf.y += 300;
 			case 'schoolEvil':
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 				// trailArea.scrollFactor.set();
 				var evilTrail = new FlxTrail(dad, null, 4, 24, 0.3, 0.069);
 				// evilTrail.changeValuesEnabled(false, false, false, false);
@@ -863,7 +863,7 @@ class PlayState extends MusicBeatState
 
 		FlxG.fixedTimestep = false;
 
-		if (FlxG.save.data.songPosition)
+		if (GameSettings.settings.songPosition)
 		{
 			var inst:FlxSound = FlxG.sound.load(Paths.inst(PlayState.SONG.song));
 			songLength = inst.length;
@@ -950,7 +950,7 @@ class PlayState extends MusicBeatState
 		iconP2.cameras = [camHUD];
 		scoreTxt.cameras = [camHUD];
 		doof.cameras = [camHUD];
-		if (FlxG.save.data.songPosition)
+		if (GameSettings.settings.songPosition)
 		{
 			songPosBG.cameras = [camHUD];
 			songPosBar.cameras = [camHUD];
@@ -1328,7 +1328,7 @@ class PlayState extends MusicBeatState
 
 			for (songNotes in section.sectionNotes)
 			{
-				var daStrumTime:Float = songNotes[0] + FlxG.save.data.offset + songOffset;
+				var daStrumTime:Float = songNotes[0] + GameSettings.settings.offset + songOffset;
 				if (daStrumTime < 0)
 					daStrumTime = 0;
 				var daNoteData:Int = Std.int(songNotes[1] % 4);
@@ -2098,7 +2098,7 @@ class PlayState extends MusicBeatState
 
 			openSubState(new GameOverSubstate(boyfriend.getScreenPosition().x, boyfriend.getScreenPosition().y));
 		}
- 		if (FlxG.save.data.resetButton)
+ 		if (GameSettings.settings.resetButton)
 		{
 			if(FlxG.keys.justPressed.R)
 				{
@@ -2239,7 +2239,7 @@ class PlayState extends MusicBeatState
 								dad.playAnim('singLEFT' + altAnim, true);
 						}
 						
-						if (FlxG.save.data.cpuStrums)
+						if (GameSettings.settings.cpuStrums)
 						{
 							cpuStrums.forEach(function(spr:FlxSprite)
 							{
@@ -2326,7 +2326,7 @@ class PlayState extends MusicBeatState
 				});
 			}
 
-		if (FlxG.save.data.cpuStrums)
+		if (GameSettings.settings.cpuStrums)
 		{
 			cpuStrums.forEach(function(spr:FlxSprite)
 			{
@@ -2363,7 +2363,7 @@ class PlayState extends MusicBeatState
 		PlayStateChangeables.scrollSpeed = 1;
 		PlayStateChangeables.useDownscroll = false;
 		
-		if (FlxG.save.data.fpsCap > 290)
+		if (GameSettings.settings.fpsCap > 290)
 			(cast (Lib.current.getChildAt(0), Main)).setFPSCap(290);
 
 		#if windows
@@ -2400,7 +2400,7 @@ class PlayState extends MusicBeatState
 			FlxG.sound.playMusic(Paths.music('freakyMenu'));
 			offsetTesting = false;
 			LoadingState.loadAndSwitchState(()->new OptionsMenu());
-			FlxG.save.data.offset = offsetTest;
+			GameSettings.settings.offset = offsetTest;
 		}
 		else
 		{
@@ -2521,7 +2521,7 @@ class PlayState extends MusicBeatState
 			var rating:FlxSprite = new FlxSprite();
 			var score:Float = 350;
 
-			if (FlxG.save.data.accuracyMod == 1)
+			if (GameSettings.settings.accuracyMod == 1)
 				totalNotesHit += wife;
 
 			var daRating = daNote.rating;
@@ -2534,14 +2534,14 @@ class PlayState extends MusicBeatState
 					misses++;
 					health -= 0.2;
 					shits++;
-					if (FlxG.save.data.accuracyMod == 0)
+					if (GameSettings.settings.accuracyMod == 0)
 						totalNotesHit -= 1;
 				case 'bad':
 					daRating = 'bad';
 					score = 0;
 					health -= 0.06;
 					bads++;
-					if (FlxG.save.data.accuracyMod == 0)
+					if (GameSettings.settings.accuracyMod == 0)
 						totalNotesHit += 0.50;
 				case 'good':
 					daRating = 'good';
@@ -2549,12 +2549,12 @@ class PlayState extends MusicBeatState
 					goods++;
 					if (health < 2)
 						health += 0.04;
-					if (FlxG.save.data.accuracyMod == 0)
+					if (GameSettings.settings.accuracyMod == 0)
 						totalNotesHit += 0.75;
 				case 'sick':
 					if (health < 2)
 						health += 0.1;
-					if (FlxG.save.data.accuracyMod == 0)
+					if (GameSettings.settings.accuracyMod == 0)
 						totalNotesHit += 1;
 					sicks++;
 			}
@@ -2590,10 +2590,10 @@ class PlayState extends MusicBeatState
 			rating.y -= 50;
 			rating.x = coolText.x - 125;
 			
-			if (FlxG.save.data.changedHit)
+			if (GameSettings.settings.changedHit)
 			{
-				rating.x = FlxG.save.data.changedHitX;
-				rating.y = FlxG.save.data.changedHitY;
+				rating.x = GameSettings.settings.changedHitX;
+				rating.y = GameSettings.settings.changedHitY;
 			}
 			rating.acceleration.y = 550;
 			rating.velocity.y -= FlxG.random.int(140, 175);
@@ -2892,7 +2892,7 @@ class PlayState extends MusicBeatState
 							goodNoteHit(possibleNotes[0]);
 						else if (possibleNotes.length > 0)
 						{
-							if (!FlxG.save.data.ghost)
+							if (!GameSettings.settings.ghost)
 							{
 								for (shit in 0...pressArray.length)
 									{ // if a direction is hit that shouldn't be
@@ -2912,7 +2912,7 @@ class PlayState extends MusicBeatState
 								}
 							}
 						}
-						else if (!FlxG.save.data.ghost)
+						else if (!GameSettings.settings.ghost)
 							{
 								for (shit in 0...pressArray.length)
 									if (pressArray[shit])
@@ -3034,7 +3034,7 @@ class PlayState extends MusicBeatState
 			combo = 0;
 			misses++;
 
-			if (FlxG.save.data.accuracyMod == 1)
+			if (GameSettings.settings.accuracyMod == 1)
 				totalNotesHit -= 1;
 
 			songScore -= 10;
@@ -3201,7 +3201,7 @@ class PlayState extends MusicBeatState
 
 	function resetFastCar():Void
 	{
-		if(FlxG.save.data.distractions){
+		if(GameSettings.settings.distractions){
 			fastCar.x = -12600;
 			fastCar.y = FlxG.random.int(140, 250);
 			fastCar.velocity.x = 0;
@@ -3211,7 +3211,7 @@ class PlayState extends MusicBeatState
 
 	function fastCarDrive()
 	{
-		if(FlxG.save.data.distractions){
+		if(GameSettings.settings.distractions){
 			FlxG.sound.play(Paths.soundRandom('carPass', 0, 1), 0.7);
 
 			fastCar.velocity.x = (FlxG.random.int(170, 220) / FlxG.elapsed) * 3;
@@ -3232,7 +3232,7 @@ class PlayState extends MusicBeatState
 
 	function trainStart():Void
 	{
-		if(FlxG.save.data.distractions){
+		if(GameSettings.settings.distractions){
 			trainMoving = true;
 			if (!trainSound.playing)
 				trainSound.play(true);
@@ -3243,7 +3243,7 @@ class PlayState extends MusicBeatState
 
 	function updateTrainPos():Void
 	{
-		if(FlxG.save.data.distractions){
+		if(GameSettings.settings.distractions){
 			if (trainSound.time >= 4700)
 				{
 					startedMoving = true;
@@ -3272,7 +3272,7 @@ class PlayState extends MusicBeatState
 
 	function trainReset():Void
 	{
-		if(FlxG.save.data.distractions){
+		if(GameSettings.settings.distractions){
 			gf.playAnim('hairFall');
 			phillyTrain.x = FlxG.width + 200;
 			trainMoving = false;
@@ -3375,7 +3375,7 @@ class PlayState extends MusicBeatState
 		}
 		wiggleShit.update(Conductor.crochet);
 
-		if (FlxG.save.data.camzoom)
+		if (GameSettings.settings.cameraZoom == true)
 		{
 			// HARDCODING FOR MILF ZOOMS!
 			if (curSong.toLowerCase() == 'milf' && curBeat >= 168 && curBeat < 200 && camZooming && FlxG.camera.zoom < 1.35)
@@ -3419,19 +3419,19 @@ class PlayState extends MusicBeatState
 		switch (curStage)
 		{
 			case 'school':
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 					bgGirls.dance();
 				}
 
 			case 'mall':
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 					upperBoppers.animation.play('bop', true);
 					bottomBoppers.animation.play('bop', true);
 					santa.animation.play('idle', true);
 				}
 
 			case 'limo':
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 					grpLimoDancers.forEach(function(dancer:BackgroundDancer)
 						{
 							dancer.dance();
@@ -3441,7 +3441,7 @@ class PlayState extends MusicBeatState
 							fastCarDrive();
 				}
 			case "philly":
-				if(FlxG.save.data.distractions){
+				if(GameSettings.settings.distractions){
 					if (!trainMoving)
 						trainCooldown += 1;
 	
@@ -3462,7 +3462,7 @@ class PlayState extends MusicBeatState
 
 				if (curBeat % 8 == 4 && FlxG.random.bool(30) && !trainMoving && trainCooldown > 8)
 				{
-					if(FlxG.save.data.distractions){
+					if(GameSettings.settings.distractions){
 						trainCooldown = FlxG.random.int(-4, 0);
 						trainStart();
 					}
@@ -3471,7 +3471,7 @@ class PlayState extends MusicBeatState
 
 		if (isHalloween && FlxG.random.bool(10) && curBeat > lightningStrikeBeat + lightningOffset)
 		{
-			if(FlxG.save.data.distractions){
+			if(GameSettings.settings.distractions){
 				lightningStrikeShit();
 			}
 		}

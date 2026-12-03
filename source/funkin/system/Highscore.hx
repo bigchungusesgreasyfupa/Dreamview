@@ -18,7 +18,7 @@ class Highscore
 	{
 		var daSong:String = formatSong(song, diff);
 
-		if(!FlxG.save.data.botplay)
+		if(!GameSettings.settings.botplay)
 		{
 			if (songScores.exists(daSong))
 			{
@@ -35,7 +35,7 @@ class Highscore
 		var daSong:String = formatSong(song, diff);
 		var finalCombo:String = combo.split(')')[0].replace('(', '');
 
-		if(!FlxG.save.data.botplay)
+		if(!GameSettings.settings.botplay)
 		{
 			if (songCombos.exists(daSong))
 			{
@@ -49,7 +49,7 @@ class Highscore
 
 	public static function saveWeekScore(week:Int = 1, score:Int = 0, ?diff:Int = 0):Void
 	{
-		if(!FlxG.save.data.botplay)
+		if(!GameSettings.settings.botplay)
 		{
 			var daWeek:String = formatSong('week' + week, diff);
 

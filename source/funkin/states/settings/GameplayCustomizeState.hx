@@ -83,13 +83,13 @@ class GameplayCustomizeState extends MusicBeatState
 		FlxG.camera.zoom = 0.9;
 		FlxG.camera.focusOn(camFollow.getPosition());
 
-		strumLine = new FlxSprite(0, FlxG.save.data.strumline).makeGraphic(FlxG.width, 14);
+		strumLine = new FlxSprite(0, GameSettings.settings.strumline).makeGraphic(FlxG.width, 14);
 		strumLine.scrollFactor.set();
         strumLine.alpha = 0.4;
 
         add(strumLine);
 		
-		if (FlxG.save.data.downscroll)
+		if (GameSettings.settings.downscroll)
 			strumLine.y = FlxG.height - 165;
 
 		strumLineNotes = new FlxTypedGroup<FlxSprite>();
@@ -118,14 +118,14 @@ class GameplayCustomizeState extends MusicBeatState
 		FlxTween.tween(text,{y: FlxG.height - 18},2,{ease: FlxEase.elasticInOut});
 		FlxTween.tween(blackBorder,{y: FlxG.height - 18},2, {ease: FlxEase.elasticInOut});
 
-        if (!FlxG.save.data.changedHit)
+        if (!GameSettings.settings.changedHit)
         {
-            FlxG.save.data.changedHitX = defaultX;
-            FlxG.save.data.changedHitY = defaultY;
+            GameSettings.settings.changedHitX = defaultX;
+            GameSettings.settings.changedHitY = defaultY;
         }
 
-        sick.x = FlxG.save.data.changedHitX;
-        sick.y = FlxG.save.data.changedHitY;
+        sick.x = GameSettings.settings.changedHitX;
+        sick.y = GameSettings.settings.changedHitY;
 
 
         FlxG.mouse.visible = true;
@@ -154,18 +154,18 @@ class GameplayCustomizeState extends MusicBeatState
 
         if (FlxG.mouse.overlaps(sick) && FlxG.mouse.justReleased)
         {
-            FlxG.save.data.changedHitX = sick.x;
-            FlxG.save.data.changedHitY = sick.y;
-            FlxG.save.data.changedHit = true;
+            GameSettings.settings.changedHitX = sick.x;
+            GameSettings.settings.changedHitY = sick.y;
+            GameSettings.settings.changedHit = true;
         }
 
         if (FlxG.keys.justPressed.R)
         {
             sick.x = defaultX;
             sick.y = defaultY;
-            FlxG.save.data.changedHitX = sick.x;
-            FlxG.save.data.changedHitY = sick.y;
-            FlxG.save.data.changedHit = false;
+            GameSettings.settings.changedHitX = sick.x;
+            GameSettings.settings.changedHitY = sick.y;
+            GameSettings.settings.changedHit = false;
         }
 
         if (controls.BACK)
