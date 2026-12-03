@@ -55,18 +55,14 @@ class Controls
     /** internal function for handling key presses. **/
     private static function _handlePress(state:String, key:String, ?real:Bool):Bool
     {
-        final pressThingy:FlxKeyList = Reflect.field(FlxG.keys, state);        
+        final pressThingy:FlxKeyList = Reflect.getProperty(FlxG.keys, state);        
         
-        if (real) {
-            if (Reflect.hasField(pressThingy, key.toUpperCase())) {
-                return Reflect.getProperty(pressThingy, key.toUpperCase());
-            }
+        if (real == true) {
+            return Reflect.getProperty(pressThingy, key.toUpperCase());
         } else {
             for (keybind in controls.get(key.toLowerCase())) {
-                if (Reflect.hasField(pressThingy, keybind.toUpperCase())) {
-                    if (Reflect.getProperty(pressThingy, keybind.toUpperCase())) {
-                        return true;
-                    }
+                if (Reflect.getProperty(pressThingy, keybind.toUpperCase()) == true) {
+                    return true;
                 }
             }
         }

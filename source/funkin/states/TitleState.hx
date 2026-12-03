@@ -219,7 +219,7 @@ class TitleState extends MusicBeatState
 		if (FlxG.sound.music != null)
 			Conductor.songPosition = FlxG.sound.music.time;
 
-		final pressedEnter:Bool = Controls.pressed("accept");
+		final pressedEnter:Bool = Controls.justPressed("accept");
 
 		if (pressedEnter && !transitioning && skippedIntro)
 		{

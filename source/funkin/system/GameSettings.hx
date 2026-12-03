@@ -53,6 +53,8 @@ class GameSettings
         loadSettings();
 
 		Conductor.recalculateTimings();
+        Controls.resetControls();
+        trace(Controls.controls);
        // Controls.loadKeyBinds();
 
 		Main.watermarks = settings.watermark;
@@ -88,9 +90,7 @@ class GameSettings
     public static function loadSettings():Void
     {
         trace("loading settings");
-        
-        Controls.resetControls();
-        
+                
         for (entry in Reflect.fields(FlxG.save.data))
         {
             final setting = Reflect.field(FlxG.save.data, entry);
