@@ -3,7 +3,6 @@ package funkin.states.settings;
 import lime.app.Application;
 import lime.system.DisplayMode;
 import flixel.util.FlxColor;
-import funkin.system.Controls.KeyboardScheme;
 import flixel.FlxG;
 import openfl.display.FPS;
 import openfl.Lib;
@@ -70,28 +69,6 @@ class Option
 	private function updateDisplay():String { return throw "stub!"; }
 	public function left():Bool { return throw "stub!"; }
 	public function right():Bool { return throw "stub!"; }
-}
-
-class DFJKOption extends Option
-{
-	private var controls:Controls;
-
-	public function new(controls:Controls)
-	{
-		super();
-		this.controls = controls;
-	}
-
-	public override function press():Bool
-	{
-		OptionsMenu.instance.openSubState(new KeyBindMenu());
-		return false;
-	}
-
-	private override function updateDisplay():String
-	{
-		return "Key Bindings";
-	}
 }
 
 class CpuStrums extends Option

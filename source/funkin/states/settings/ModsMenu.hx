@@ -3,8 +3,6 @@ package funkin.states.settings;
 import flixel.FlxSprite;
 import flixel.FlxG;
 import flixel.util.FlxColor;
-import funkin.system.Controls.Control;
-import flixel.input.gamepad.FlxGamepad;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import sys.FileSystem;
 import polymod.Polymod;
@@ -43,29 +41,19 @@ class ModsMenu extends MusicBeatState
 	{
 		super.update(elapsed);
 		
-		if (controls.BACK)
+		if (Controls.justPressed("back"))
         {
             FlxG.mouse.visible = false;
             FlxG.sound.play(Paths.sound('cancelMenu'));
 			FlxG.switchState(()->new OptionsMenu());
         }
 		
-		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
-
-		var upP = controls.UP_P;
-		var downP = controls.DOWN_P;
-		var leftP = controls.LEFT_P;
-		var rightP = controls.RIGHT_P;
-		var accepted = controls.ACCEPT;
+		var upP = Controls.justPressed("up");
+		var downP = Controls.justPressed("down");
+		var leftP = Controls.justPressed("left");
+		var rightP = Controls.justPressed("right");
+		var accepted = Controls.justPressed("accept");
 		var oldOffset:Float = 0;
-
-		if (gamepad != null && KeyBinds.gamepad)
-		{
-			upP = gamepad.justPressed.DPAD_UP;
-			downP = gamepad.justPressed.DPAD_DOWN;
-			leftP = gamepad.justPressed.DPAD_LEFT;
-			rightP = gamepad.justPressed.DPAD_RIGHT;
-		}
 		
 		if (upP)
 		{

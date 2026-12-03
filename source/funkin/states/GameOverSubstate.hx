@@ -52,12 +52,12 @@ class GameOverSubstate extends MusicBeatSubstate
 	{
 		super.update(elapsed);
 
-		if (controls.ACCEPT)
+		if (Controls.justPressed("accept"))
 		{
 			endBullshit();
 		}
 
-		if (controls.BACK)
+		if (Controls.justPressed("back"))
 		{
 			FlxG.sound.music.stop();
 

@@ -1,11 +1,9 @@
 package funkin.states.settings;
 
-import flixel.input.gamepad.FlxGamepad;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import openfl.Lib;
 import funkin.states.settings.Options;
-import funkin.system.Controls.Control;
 import flash.text.TextField;
 import flixel.FlxG;
 import flixel.FlxSprite;
@@ -26,7 +24,6 @@ class OptionsMenu extends MusicBeatState
 
 	var options:Array<OptionCategory> = [
 		new OptionCategory("Gameplay", [
-			new DFJKOption(controls),
 			new DownscrollOption("Change the layout of the strumline."),
 			new GhostTapOption("Ghost Tapping is when you tap a direction and it doesn't give you a miss."),
 			new Judgement("Customize your Hit Timings (LEFT or RIGHT)"),
@@ -130,9 +127,9 @@ class OptionsMenu extends MusicBeatState
 
 		if (acceptInput)
 		{
-			if (controls.BACK && !isCat)
+			if (Controls.justPressed("back") && !isCat)
 				FlxG.switchState(()->new MainMenuState());
-			else if (controls.BACK)
+			else if (Controls.justPressed("back"))
 			{
 				isCat = false;
 				grpControls.clear();
@@ -150,30 +147,14 @@ class OptionsMenu extends MusicBeatState
 				changeSelection(curSelected);
 			}
 			
-			if (controls.ACCEPT && curSelected == 3 && !isCat)
+			if (Controls.justPressed("accept") && curSelected == 3 && !isCat)
 			{
 				FlxG.switchState(()->new ModsMenu());
 			}
-
-			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
-
-			if (gamepad != null)
-			{
-				if (gamepad.justPressed.DPAD_UP)
-				{
-					FlxG.sound.play(Paths.sound('scrollMenu'));
-					changeSelection(-1);
-				}
-				if (gamepad.justPressed.DPAD_DOWN)
-				{
-					FlxG.sound.play(Paths.sound('scrollMenu'));
-					changeSelection(1);
-				}
-			}
 			
-			if (FlxG.keys.justPressed.UP)
+			if (Controls.justPressed("up"))
 				changeSelection(-1);
-			if (FlxG.keys.justPressed.DOWN)
+			if (Controls.justPressed("down"))
 				changeSelection(1);
 			
 			if (isCat)
@@ -234,10 +215,10 @@ class OptionsMenu extends MusicBeatState
 			}
 		
 
-			if (controls.RESET)
+			if (Controls.justPressed("reset"))
 					GameSettings.settings.offset = 0;
 
-			if (controls.ACCEPT)
+			if (Controls.justPressed("accept"))
 			{
 				if (isCat)
 				{
@@ -264,9 +245,7 @@ class OptionsMenu extends MusicBeatState
 				
 				changeSelection();
 			}
-		}
-		
-		FlxG.save.flush();
+		}		
 	}
 
 	var isSettingControl:Bool = false;

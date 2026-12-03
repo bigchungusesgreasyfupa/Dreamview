@@ -37,10 +37,10 @@ class OptionsSubState extends MusicBeatSubstate
 	{
 		super.update(elapsed);
 
-		if (controls.UP_P)
+		if (Controls.justPressed("up"))
 			curSelected -= 1;
 
-		if (controls.DOWN_P)
+		if (Controls.justPressed("down"))
 			curSelected += 1;
 
 		if (curSelected < 0)
@@ -57,7 +57,7 @@ class OptionsSubState extends MusicBeatSubstate
 				txt.color = FlxColor.YELLOW;
 		});
 
-		if (controls.ACCEPT)
+		if (Controls.justPressed("accept"))
 		{
 			switch (textMenuItems[curSelected])
 			{
@@ -66,5 +66,11 @@ class OptionsSubState extends MusicBeatSubstate
 					FlxG.state.openSubState(new ControlsSubState());
 			}
 		}
+	}
+	
+	override function destroy()
+	{
+		GameSettings.saveSettings();
+		super.destroy();
 	}
 }

@@ -1,11 +1,9 @@
 package funkin.states;
 
-import flixel.input.gamepad.FlxGamepad;
 import openfl.Lib;
 #if (desktop || mobile)
 import llua.Lua;
 #end
-import funkin.system.Controls.Control;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;
@@ -101,22 +99,12 @@ class PauseSubState extends MusicBeatSubstate
 
 		super.update(elapsed);
 
-		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
-
-		var upP = controls.UP_P;
-		var downP = controls.DOWN_P;
-		var leftP = controls.LEFT_P;
-		var rightP = controls.RIGHT_P;
-		var accepted = controls.ACCEPT;
+		var upP = Controls.justPressed("up");
+		var downP = Controls.justPressed("down");
+		var leftP = Controls.justPressed("left");
+		var rightP = Controls.justPressed("right");
+		var accepted = Controls.justPressed("accept");
 		var oldOffset:Float = 0;
-
-		if (gamepad != null && KeyBinds.gamepad)
-		{
-			upP = gamepad.justPressed.DPAD_UP;
-			downP = gamepad.justPressed.DPAD_DOWN;
-			leftP = gamepad.justPressed.DPAD_LEFT;
-			rightP = gamepad.justPressed.DPAD_RIGHT;
-		}
 
 		// pre lowercasing the song name (update)
 		var songLowercase = StringTools.replace(PlayState.SONG.song, " ", "-").toLowerCase();
@@ -228,12 +216,6 @@ class PauseSubState extends MusicBeatSubstate
 					
 					FlxG.switchState(()->new MainMenuState());
 			}
-		}
-
-		if (FlxG.keys.justPressed.J)
-		{
-			// for reference later!
-			// PlayerSettings.player1.controls.replaceBinding(Control.LEFT, Keys, FlxKey.J, null);
 		}
 	}
 

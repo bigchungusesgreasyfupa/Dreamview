@@ -168,7 +168,7 @@ class GameplayCustomizeState extends MusicBeatState
             GameSettings.settings.changedHit = false;
         }
 
-        if (controls.BACK)
+        if (Controls.justPressed("back"))
         {
             FlxG.mouse.visible = false;
             FlxG.sound.play(Paths.sound('cancelMenu'));

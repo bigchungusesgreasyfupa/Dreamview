@@ -1,17 +1,15 @@
 package funkin.system;
 
-import flixel.input.gamepad.FlxGamepad;
 import flixel.util.FlxSave;
 import openfl.Lib;
 
-/** class that holds all actual settings. **/
+/** holds all actual settings. **/
 class Settings
 {
     public function new() {}
     
     public var newInput:Bool = true;
     public var downscroll:Bool = false;
-    public var dfjk:Bool = false;
     public var accuracyDisplay:Bool = true;
     public var offset:Float = 0;
     public var songPosition:Bool = false;
@@ -39,7 +37,7 @@ class Settings
     public var optimize:Bool = false;
 }
 
-/** class that holds the current save's settings and shit. **/
+/** holds the current save's settings and shit. **/
 class GameSettings
 {
     // current settings
@@ -53,13 +51,9 @@ class GameSettings
         bindSave("Settings");
         
         loadSettings();
-        
-        var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
-		KeyBinds.gamepad = gamepad != null;
 
 		Conductor.recalculateTimings();
-		PlayerSettings.player1.controls.loadKeyBinds();
-		KeyBinds.keyCheck();
+       // Controls.loadKeyBinds();
 
 		Main.watermarks = settings.watermark;
 
@@ -95,6 +89,8 @@ class GameSettings
     {
         trace("loading settings");
         
+        Controls.resetControls();
+        
         for (entry in Reflect.fields(FlxG.save.data))
         {
             final setting = Reflect.field(FlxG.save.data, entry);
@@ -102,6 +98,6 @@ class GameSettings
             if (Reflect.hasField(settings, entry)) {
                 Reflect.setField(settings, entry, setting);
             }
-        }
+        }        
     }
 }

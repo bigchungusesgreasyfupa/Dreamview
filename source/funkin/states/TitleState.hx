@@ -13,7 +13,6 @@ import flixel.addons.transition.TransitionData;
 import flixel.graphics.FlxGraphic;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.group.FlxGroup;
-import flixel.input.gamepad.FlxGamepad;
 import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
 import flixel.sound.FlxSound;
@@ -71,11 +70,7 @@ class TitleState extends MusicBeatState
 		}
 		// fun little end of mod section
 		
-		PlayerSettings.init();
-
 		curWacky = FlxG.random.getObject(getIntroTextShit());
-
-		trace('hello');
 
 		// DEBUG BULLSHIT
 
@@ -104,7 +99,7 @@ class TitleState extends MusicBeatState
 		{
 			startIntro();
 		});
-		#end
+		#end		
 	}
 
 	var logoBl:FlxSprite;
@@ -223,24 +218,8 @@ class TitleState extends MusicBeatState
 	{
 		if (FlxG.sound.music != null)
 			Conductor.songPosition = FlxG.sound.music.time;
-		// FlxG.watch.addQuick('amp', FlxG.sound.music.amplitude);
 
-		if (FlxG.keys.justPressed.F)
-		{
-			FlxG.fullscreen = !FlxG.fullscreen;
-		}
-
-		var pressedEnter:Bool = controls.ACCEPT;
-
-		#if mobile
-		for (touch in FlxG.touches.list)
-		{
-			if (touch.justPressed)
-			{
-				pressedEnter = true;
-			}
-		}
-		#end
+		final pressedEnter:Bool = Controls.pressed("accept");
 
 		if (pressedEnter && !transitioning && skippedIntro)
 		{

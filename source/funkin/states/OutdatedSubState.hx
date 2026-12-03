@@ -84,11 +84,11 @@ class OutdatedSubState extends MusicBeatState
 
 	override function update(elapsed:Float)
 	{
-		if (controls.ACCEPT)
+		if (Controls.justPressed("accept"))
 		{
 			fancyOpenURL("https://kadedev.github.io/Kade-Engine/changelogs/changelog-" + needVer);
 		}
-		if (controls.BACK)
+		if (Controls.justPressed("back"))
 		{
 			leftState = true;
 			FlxG.switchState(()->new MainMenuState());

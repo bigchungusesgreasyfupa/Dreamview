@@ -177,7 +177,7 @@ class DialogueBox extends FlxSpriteGroup
 			dialogueStarted = true;
 		}
 
-		if (PlayerSettings.player1.controls.ACCEPT && dialogueStarted == true)
+		if (Controls.justPressed("accept") && dialogueStarted == true)
 		{
 			remove(dialogue);
 				
