@@ -27,12 +27,7 @@ import openfl.Assets;
 
 #if cpp
 import sys.thread.Thread;
-import sys.io.File;
-import sys.FileSystem;
-import haxe.io.Path;
 #end
-
-import polymod.Polymod;
 
 using StringTools;
 
@@ -56,19 +51,6 @@ class TitleState extends MusicBeatState
 		{
 			trace("Loaded " + openfl.Assets.getLibrary("default").assetsLoaded + " assets (DEFAULT)");
 		}
-		
-		// fun little mod section
-		var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
-		trace(listPath);
-		if (FileSystem.exists(listPath))
-		{
-			var listText:String = File.getContent(listPath);
-			trace(listText);
-			var enabledDirs:Array<String> = listText.trim().split('\n');
-			
-			Polymod.init({modRoot: "./mods/", dirs: enabledDirs});
-		}
-		// fun little end of mod section
 		
 		curWacky = FlxG.random.getObject(getIntroTextShit());
 

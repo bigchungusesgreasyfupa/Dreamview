@@ -55,7 +55,7 @@ class OptionsMenu extends MusicBeatState
 			new FlashingLightsOption("Toggle flashing lights that can cause epileptic seizures and strain."),
 			new WatermarkOption("Enable and disable all watermarks from the engine."),
 			//new ScoreScreen("Show the score screen after the end of a song"),
-			new ShowInput("Display every single input in the score screen."),
+			//new ShowInput("Display every single input in the score screen."),
 			new Optimization("No backgrounds, no characters, centered notes, no player 2."),
 			new BotPlay("Showcase your charts and mods with autoplay."),
 		]),
@@ -114,6 +114,8 @@ class OptionsMenu extends MusicBeatState
 
 		FlxTween.tween(versionShit,{y: FlxG.height - 18},2,{ease: FlxEase.elasticInOut});
 		FlxTween.tween(blackBorder,{y: FlxG.height - 18},2, {ease: FlxEase.elasticInOut});
+		
+		changeSelection(0, false);
 
 		super.create();
 	}
@@ -250,9 +252,9 @@ class OptionsMenu extends MusicBeatState
 
 	var isSettingControl:Bool = false;
 
-	function changeSelection(change:Int = 0)
+	function changeSelection(change:Int = 0, sound:Bool = true)
 	{
-		FlxG.sound.play(Paths.sound("scrollMenu"), 0.4);
+		if (sound) FlxG.sound.play(Paths.sound("scrollMenu"), 0.4);
 
 		curSelected += change;
 

@@ -4,6 +4,7 @@ import haxe.Timer;
 import openfl.events.Event;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
+import openfl.system.System;
 #if gl_stats
 import openfl.display._internal.stats.Context3DStats;
 import openfl.display._internal.stats.DrawCallContext;
@@ -25,6 +26,8 @@ class DebugDisplay extends TextField
 		The current frame rate, expressed using frames-per-second
 	**/
 	public var currentFPS(default, null):Int;
+	public var mem(default, null):Float;
+	public var memPeak(default, null):Float;
 
 	@:noCompletion private var cacheCount:Int;
 	@:noCompletion private var currentTime:Float;
@@ -39,10 +42,12 @@ class DebugDisplay extends TextField
 		this.y = y;
 
 		currentFPS = 0;
+		mem = 0.0;
+		memPeak = 0.0;
 		selectable = false;
 		mouseEnabled = false;
 		defaultTextFormat = new TextFormat("_sans", 12, color);
-		text = "FPS: ";
+		text = "FPS: \nMEM: ";
 
 		cacheCount = 0;
 		currentTime = 0;
@@ -71,9 +76,13 @@ class DebugDisplay extends TextField
 
 		var currentCount = times.length;
 		currentFPS = Std.int((currentCount + cacheCount) / 2);
+		
+		mem = Math.round(System.totalMemoryNumber / 1024.0 / 1024.0 * 100.0)/100.0;
+
+		if (mem > memPeak) memPeak = mem;
 
 		if (currentCount != cacheCount /*&& visible*/) {
-		var newText = "FPS: " + currentFPS;
+		var newText = "FPS: " + currentFPS + "\nMEM: " + mem + " MB\nPEAK: " + memPeak + " MB";
 
 		#if (gl_stats && !disable_cffi && (!html5 || !canvas))
 		newText += "\ntotalDC: " + Context3DStats.totalDrawCalls();

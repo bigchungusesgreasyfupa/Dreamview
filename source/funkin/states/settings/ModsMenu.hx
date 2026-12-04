@@ -4,18 +4,23 @@ import flixel.FlxSprite;
 import flixel.FlxG;
 import flixel.util.FlxColor;
 import flixel.group.FlxGroup.FlxTypedGroup;
+import sys.io.File;
 import sys.FileSystem;
+import haxe.io.Path;
 import polymod.Polymod;
+
+using StringTools;
 
 class ModsMenu extends MusicBeatState
 {	
 	var grpMenuShit:FlxTypedGroup<Alphabet>;
 	
 	var menuItems:Array<String> = [];
-	var enabled:Array<Bool> = [];
+	var enabled:Array<String> = [];
 	var curSelected:Int = 0;
 	
-	var modScan = [];
+	var modScan:Array<ModMetadata> = [];
+	var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
 	
 	override function create()
 	{
@@ -31,10 +36,17 @@ class ModsMenu extends MusicBeatState
 		
 		grpMenuShit = new FlxTypedGroup<Alphabet>();
 		add(grpMenuShit);
+
+		trace(listPath);
+		if (FileSystem.exists(listPath))
+		{
+			var listText:String = File.getContent(listPath);
+			enabled = listText.trim().split('\n');
+		}
 		
 		reloadMods();
-		
-		changeSelection();
+		changeSelection(0, false);
+		confirmMods(false);
 	}
 	
 	override function update(elapsed:Float)
@@ -63,13 +75,28 @@ class ModsMenu extends MusicBeatState
 		{
 			changeSelection(1);
 		}
+		if (accepted)
+		{
+			if (!enabled.contains(menuItems[curSelected]))
+			{
+				enabled.push(menuItems[curSelected]);
+				Polymod.loadMod(menuItems[curSelected]);
+			}
+			else
+			{
+				enabled.remove(menuItems[curSelected]);
+				Polymod.unloadMod(menuItems[curSelected]);
+			}
+			confirmMods();
+		}
 	}
 	
 	function reloadMods()
 	{
 		grpMenuShit.clear();
-		menuItems.resize(0);
-		modScan = Polymod.scan();
+		menuItems = [];
+		modScan = Polymod.scan({modRoot: "./mods/"});
+		trace("mod scan: " + modScan);
 		for (i in 0...modScan.length)
 		{
 			menuItems.push(modScan[i].dirName);
@@ -83,8 +110,9 @@ class ModsMenu extends MusicBeatState
 		}
 	}
 	
-	function changeSelection(change:Int = 0):Void
+	function changeSelection(change:Int = 0, sound:Bool = true):Void
 	{
+		if (sound) FlxG.sound.play(Paths.sound("scrollMenu"), 0.4);
 		curSelected += change;
 
 		if (curSelected < 0)
@@ -108,5 +136,25 @@ class ModsMenu extends MusicBeatState
 				// item.setGraphicSize(Std.int(item.width));
 			}
 		}
+	}
+	
+	function confirmMods(sound:Bool = true):Void
+	{
+		if (sound) FlxG.sound.play(Paths.sound("confirmMenu"), 0.4);
+		for (i in 0...menuItems.length)
+		{
+			if (enabled.contains(menuItems[i]))
+			{
+				grpMenuShit.members[i].color = FlxColor.LIME;
+			}
+			else
+			{
+				grpMenuShit.members[i].color = FlxColor.WHITE;
+			}
+		}
+		enabled.remove("");
+		var listText = enabled.join('\n');
+		trace(listText);
+		File.saveContent(listPath, listText);
 	}
 }

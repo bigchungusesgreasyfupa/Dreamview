@@ -16,6 +16,18 @@ import debug.DebugDisplay;
 
 import funkin.system.GameSettings;
 
+#if cpp
+import sys.io.File;
+import sys.FileSystem;
+import haxe.io.Path;
+#end
+
+#if polymod
+import polymod.Polymod;
+#end
+
+using StringTools;
+
 class Main extends Sprite
 {
 	var gameWidth:Int = 1280; // Width of the game in pixels (might be less / more in actual pixels depending on your zoom).
@@ -75,6 +87,22 @@ class Main extends Sprite
 			gameWidth = Math.ceil(stageWidth / zoom);
 			gameHeight = Math.ceil(stageHeight / zoom);
 		}
+		
+		#if polymod
+		// fun little mod section
+		var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
+		trace(listPath);
+		if (FileSystem.exists(listPath))
+		{
+			var listText:String = File.getContent(listPath);
+			trace(listText);
+			var enabledDirs:Array<String> = listText.trim().split('\n');
+			
+			Polymod.init({modRoot: "./mods/", dirs: enabledDirs});
+			trace("initialized mods");
+		}
+		// fun little end of mod section
+		#end
 
 		// we do this BEFORE making an instance of FlxGame
 		
