@@ -7,7 +7,8 @@ import flixel.util.FlxColor;
 import flixel.FlxG;
 import flixel.FlxGame;
 import flixel.FlxState;
-import openfl.Assets;
+import openfl.utils.AssetType;
+import openfl.utils.Assets;
 import openfl.Lib;
 import openfl.display.Sprite;
 import openfl.events.Event;
@@ -15,16 +16,6 @@ import openfl.events.Event;
 import debug.DebugDisplay;
 
 import funkin.system.GameSettings;
-
-#if cpp
-import sys.io.File;
-import sys.FileSystem;
-import haxe.io.Path;
-#end
-
-#if polymod
-import polymod.Polymod;
-#end
 
 using StringTools;
 
@@ -89,21 +80,8 @@ class Main extends Sprite
 		}
 		
 		#if polymod
-		// fun little mod section
-		var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
-		trace(listPath);
-		if (FileSystem.exists(listPath))
-		{
-			var listText:String = File.getContent(listPath);
-			trace(listText);
-			var enabledDirs:Array<String> = listText.trim().split('\n');
-			
-			Polymod.init({modRoot: "./mods/", dirs: enabledDirs});
-			trace("initialized mods");
-		}
-		// fun little end of mod section
+		initialState = funkin.states.ModLoadState;
 		#end
-
 		// we do this BEFORE making an instance of FlxGame
 		
 		#if cpp

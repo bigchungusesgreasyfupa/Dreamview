@@ -2,8 +2,12 @@ package funkin.states.settings;
 
 import flixel.FlxSprite;
 import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
 import sys.io.File;
 import sys.FileSystem;
 import haxe.io.Path;
@@ -21,6 +25,10 @@ class ModsMenu extends MusicBeatState
 	
 	var modScan:Array<ModMetadata> = [];
 	var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
+	
+	public static var versionShit:FlxText;
+	var blackBorder:FlxSprite;
+	var currentDescription:String = "";
 	
 	override function create()
 	{
@@ -43,6 +51,20 @@ class ModsMenu extends MusicBeatState
 			var listText:String = File.getContent(listPath);
 			enabled = listText.trim().split('\n');
 		}
+		
+		versionShit = new FlxText(5, FlxG.height + 40, 0, "Description - " + currentDescription, 12);
+		versionShit.scrollFactor.set();
+		versionShit.setFormat("VCR OSD Mono", 16, FlxColor.WHITE, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		
+		blackBorder = new FlxSprite(-30,FlxG.height + 40).makeGraphic((Std.int(FlxG.width*2)),Std.int(versionShit.height + 600),FlxColor.BLACK);
+		blackBorder.alpha = 0.5;
+
+		add(blackBorder);
+
+		add(versionShit);
+
+		FlxTween.tween(versionShit,{y: FlxG.height - 18},2,{ease: FlxEase.elasticInOut});
+		FlxTween.tween(blackBorder,{y: FlxG.height - 18},2, {ease: FlxEase.elasticInOut});
 		
 		reloadMods();
 		changeSelection(0, false);
@@ -136,6 +158,9 @@ class ModsMenu extends MusicBeatState
 				// item.setGraphicSize(Std.int(item.width));
 			}
 		}
+		
+		currentDescription = modScan[curSelected].description;
+		versionShit.text = "Description - " + currentDescription;
 	}
 	
 	function confirmMods(sound:Bool = true):Void
