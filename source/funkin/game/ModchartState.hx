@@ -22,6 +22,7 @@ import llua.LuaL;
 import flixel.FlxBasic;
 import flixel.FlxCamera;
 import flixel.FlxG;
+import funkin.system.utils.CoolUtil;
 
 class ModchartState 
 {
@@ -239,7 +240,7 @@ class ModchartState
 	{				var olddadx = PlayState.dad.x;
 					var olddady = PlayState.dad.y;
 					PlayState.instance.removeObject(PlayState.dad);
-					PlayState.dad = new Character(olddadx, olddady, id);
+					PlayState.dad = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(id), olddadx, olddady);
 					PlayState.instance.addObject(PlayState.dad);
 					PlayState.instance.iconP2.animation.play(id);
 	}
@@ -248,7 +249,7 @@ class ModchartState
 	{				var oldboyfriendx = PlayState.boyfriend.x;
 					var oldboyfriendy = PlayState.boyfriend.y;
 					PlayState.instance.removeObject(PlayState.boyfriend);
-					PlayState.boyfriend = new Boyfriend(oldboyfriendx, oldboyfriendy, id);
+					PlayState.boyfriend = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(id), oldboyfriendx, oldboyfriendy);
 					PlayState.instance.addObject(PlayState.boyfriend);
 					PlayState.instance.iconP2.animation.play(id);
 	}

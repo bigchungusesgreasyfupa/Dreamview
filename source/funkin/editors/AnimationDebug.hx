@@ -8,15 +8,16 @@ import flixel.addons.display.FlxGridOverlay;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
+import funkin.system.utils.CoolUtil;
 
 /**
 	*DEBUG MODE
  */
 class AnimationDebug extends FlxState
 {
-	var bf:Boyfriend;
-	var dad:Character;
-	var char:Character;
+	var bf:ScriptedCharacter;
+	var dad:ScriptedCharacter;
+	var char:ScriptedCharacter;
 	var textAnim:FlxText;
 	var dumbTexts:FlxTypedGroup<FlxText>;
 	var animList:Array<String> = [];
@@ -44,7 +45,7 @@ class AnimationDebug extends FlxState
 
 		if (isDad)
 		{
-			dad = new Character(0, 0, daAnim);
+			dad = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(daAnim), 0, 0);
 			dad.screenCenter();
 			dad.debugMode = true;
 			add(dad);
@@ -54,7 +55,7 @@ class AnimationDebug extends FlxState
 		}
 		else
 		{
-			bf = new Boyfriend(0, 0);
+			bf = ScriptedCharacter.scriptInit("Bf", 0, 0);
 			bf.screenCenter();
 			bf.debugMode = true;
 			add(bf);

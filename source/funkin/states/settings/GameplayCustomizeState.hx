@@ -14,6 +14,9 @@ import openfl.ui.Keyboard;
 import flixel.FlxSprite;
 import flixel.FlxG;
 
+import funkin.game.ScriptedCharacter;
+import funkin.system.utils.CoolUtil;
+
 class GameplayCustomizeState extends MusicBeatState
 {
 
@@ -29,8 +32,8 @@ class GameplayCustomizeState extends MusicBeatState
     var text:FlxText;
     var blackBorder:FlxSprite;
 
-    var bf:Boyfriend;
-    var dad:Character;
+    var bf:ScriptedCharacter;
+    var dad:ScriptedCharacter;
 
     var strumLine:FlxSprite;
     var strumLineNotes:FlxTypedGroup<FlxSprite>;
@@ -63,9 +66,9 @@ class GameplayCustomizeState extends MusicBeatState
 
 		var camFollow = new FlxObject(0, 0, 1, 1);
 
-		dad = new Character(100, 100, 'dad');
+		dad = ScriptedCharacter.scriptInit('Dad', 100, 100);
 
-        bf = new Boyfriend(770, 450, 'bf');
+        bf = ScriptedCharacter.scriptInit('Bf', 770, 450);
 
 		var camPos:FlxPoint = new FlxPoint(dad.getGraphicMidpoint().x + 400, dad.getGraphicMidpoint().y);
 

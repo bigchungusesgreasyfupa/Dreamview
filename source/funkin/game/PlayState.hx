@@ -102,7 +102,7 @@ class PlayState extends MusicBeatState
 
 	public static var dad:Character;
 	public static var gf:Character;
-	public static var boyfriend:Boyfriend;
+	public static var boyfriend:Character;
 
 	public var notes:FlxTypedGroup<Note>;
 	private var unspawnNotes:Array<Note> = [];
@@ -243,7 +243,7 @@ class PlayState extends MusicBeatState
 		removedVideo = false;
 
 		#if windows
-		executeModchart = FileSystem.exists(Paths.lua(songLowercase  + "/modchart"));
+		executeModchart = FileSystem.exists(Paths.lua("songs" + songLowercase  + "/modchart"));
 		if (executeModchart)
 			PlayStateChangeables.Optimize = false;
 		#end
@@ -251,7 +251,7 @@ class PlayState extends MusicBeatState
 		executeModchart = false; // FORCE disable for non cpp targets
 		#end
 
-		trace('Mod chart: ' + executeModchart + " - " + Paths.lua(songLowercase + "/modchart"));
+		trace('Mod chart: ' + executeModchart + " - " + Paths.lua("songs" + songLowercase + "/modchart"));
 
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = new FlxCamera();
@@ -715,10 +715,10 @@ class PlayState extends MusicBeatState
 				curGf = 'gf';
 		}
 		
-		gf = new Character(400, 130, curGf);
+		gf = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(curGf), 400, 130, curGf);
 		gf.scrollFactor.set(0.95, 0.95);
 
-		dad = new Character(100, 100, SONG.player2);
+		dad = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(SONG.player2), 100, 100, SONG.player2);
 
 		var camPos:FlxPoint = new FlxPoint(dad.getGraphicMidpoint().x, dad.getGraphicMidpoint().y);
 
@@ -760,9 +760,7 @@ class PlayState extends MusicBeatState
 				camPos.set(dad.getGraphicMidpoint().x + 300, dad.getGraphicMidpoint().y);
 		}
 
-
-		
-		boyfriend = new Boyfriend(770, 450, SONG.player1);
+		boyfriend = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(SONG.player1), 770, 450, SONG.player1, true);
 
 		// REPOSITIONING PER STAGE
 		switch (curStage)

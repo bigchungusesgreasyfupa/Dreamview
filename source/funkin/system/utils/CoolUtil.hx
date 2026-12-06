@@ -50,4 +50,15 @@ class CoolUtil
 	inline public static function boundTo(value:Float, min:Float, max:Float):Float {
 		return Math.max(min, Math.min(max, value));
 	}
+	
+	public static function formatClassName(name:String):String
+	{
+		var parts = name.split('-');
+		var result = '';
+		for (part in parts)
+		{
+			if (part.length > 0) result += part.charAt(0).toUpperCase() + part.substr(1);
+		}
+		return result;
+	}
 }

@@ -5,25 +5,26 @@ import flixel.FlxSprite;
 import flixel.animation.FlxBaseAnimation;
 import flixel.graphics.frames.FlxAtlasFrames;
 import openfl.utils.Assets;
+import polymod.Polymod;
+import polymod.Polymod.PolymodErrorType;
 
 using StringTools;
 
-class Character extends FlxSprite implements polymod.hscript.HScriptable
+class Character extends FlxSprite
 {
 	public var animOffsets:Map<String, Array<Dynamic>>;
 	public var debugMode:Bool = false;
 
 	public var isPlayer:Bool = false;
+	public var stunned:Bool = false;
 	public var curCharacter:String = 'bf';
 
 	public var holdTimer:Float = 0;
 	
-	var tex:FlxAtlasFrames;
+	public var tex:FlxAtlasFrames;
+	
+	var script:Dynamic;
 
-	@:hscript({
-		context: [this, addOffset, playAnim, tex, frames, animOffsets, animation, offset, flipX, antialiasing, width, height, isPlayer],
-		pathName: 'characters/$curCharacter'
-	})
 	public function new(x:Float, y:Float, ?character:String = "bf", ?isPlayer:Bool = false)
 	{
 		super(x, y);
@@ -64,7 +65,7 @@ class Character extends FlxSprite implements polymod.hscript.HScriptable
 	})*/
 	override function update(elapsed:Float)
 	{
-		if (!curCharacter.startsWith('bf'))
+		if (!isPlayer)
 		{
 			if (animation.curAnim.name.startsWith('sing'))
 			{
@@ -80,6 +81,28 @@ class Character extends FlxSprite implements polymod.hscript.HScriptable
 				trace('dance');
 				dance();
 				holdTimer = 0;
+			}
+		}
+		else if (isPlayer)
+		{
+			if (!debugMode)
+			{
+				if (animation.curAnim.name.startsWith('sing'))
+				{
+					holdTimer += elapsed;
+				}
+				else
+					holdTimer = 0;
+
+				if (animation.curAnim.name.endsWith('miss') && animation.curAnim.finished && !debugMode)
+				{
+					playAnim('idle', true, false, 10);
+				}
+
+				if (animation.curAnim.name == 'firstDeath' && animation.curAnim.finished)
+				{
+					playAnim('deathLoop');
+				}
 			}
 		}
 
@@ -161,7 +184,7 @@ class Character extends FlxSprite implements polymod.hscript.HScriptable
 		}
 	}
 	
-	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
+	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0)
 	{
 		animation.play(AnimName, Force, Reversed, Frame);
 
