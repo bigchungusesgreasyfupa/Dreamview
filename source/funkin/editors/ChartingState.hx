@@ -24,7 +24,7 @@ import openfl.events.Event;
 import openfl.events.IOErrorEvent;
 import openfl.net.FileReference;
 
-import funkin.game.ScriptedCharacter;
+import funkin.game.ScriptableCharacter;
 import funkin.system.utils.CoolUtil;
 
 using StringTools;
@@ -77,8 +77,8 @@ class ChartingState extends MusicBeatState
 	var gridBlackLine:FlxSprite;
 	var vocals:FlxSound;
 
-	var player2:ScriptedCharacter = ScriptedCharacter.scriptInit("dad",0,0);
-	var player1:ScriptedCharacter = ScriptedCharacter.scriptInit("bf",0,0);
+	var player2:ScriptableCharacter = ScriptableCharacter.scriptInit("dad",0,0);
+	var player1:ScriptableCharacter = ScriptableCharacter.scriptInit("bf",0,0);
 
 	var leftIcon:HealthIcon;
 	var rightIcon:HealthIcon;

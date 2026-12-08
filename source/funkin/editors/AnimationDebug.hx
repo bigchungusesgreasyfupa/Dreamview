@@ -15,9 +15,9 @@ import funkin.system.utils.CoolUtil;
  */
 class AnimationDebug extends FlxState
 {
-	var bf:ScriptedCharacter;
-	var dad:ScriptedCharacter;
-	var char:ScriptedCharacter;
+	var bf:ScriptableCharacter;
+	var dad:ScriptableCharacter;
+	var char:ScriptableCharacter;
 	var textAnim:FlxText;
 	var dumbTexts:FlxTypedGroup<FlxText>;
 	var animList:Array<String> = [];
@@ -45,7 +45,7 @@ class AnimationDebug extends FlxState
 
 		if (isDad)
 		{
-			dad = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(daAnim), 0, 0);
+			dad = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(daAnim), 0, 0);
 			dad.screenCenter();
 			dad.debugMode = true;
 			add(dad);
@@ -55,7 +55,7 @@ class AnimationDebug extends FlxState
 		}
 		else
 		{
-			bf = ScriptedCharacter.scriptInit("Bf", 0, 0);
+			bf = ScriptableCharacter.scriptInit("Bf", 0, 0);
 			bf.screenCenter();
 			bf.debugMode = true;
 			add(bf);

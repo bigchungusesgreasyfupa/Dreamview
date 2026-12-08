@@ -27,7 +27,7 @@ class Paths
 			if (Assets.exists(levelPath, type))
 				return levelPath;
 
-			levelPath = getLibraryPathForce(file, "shared");
+			levelPath = getLibraryPathForce(file, "preload");
 			if (Assets.exists(levelPath, type))
 				return levelPath;
 		}

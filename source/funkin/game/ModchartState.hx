@@ -240,7 +240,7 @@ class ModchartState
 	{				var olddadx = PlayState.dad.x;
 					var olddady = PlayState.dad.y;
 					PlayState.instance.removeObject(PlayState.dad);
-					PlayState.dad = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(id), olddadx, olddady);
+					PlayState.dad = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(id), olddadx, olddady);
 					PlayState.instance.addObject(PlayState.dad);
 					PlayState.instance.iconP2.animation.play(id);
 	}
@@ -249,7 +249,7 @@ class ModchartState
 	{				var oldboyfriendx = PlayState.boyfriend.x;
 					var oldboyfriendy = PlayState.boyfriend.y;
 					PlayState.instance.removeObject(PlayState.boyfriend);
-					PlayState.boyfriend = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(id), oldboyfriendx, oldboyfriendy);
+					PlayState.boyfriend = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(id), oldboyfriendx, oldboyfriendy);
 					PlayState.instance.addObject(PlayState.boyfriend);
 					PlayState.instance.iconP2.animation.play(id);
 	}

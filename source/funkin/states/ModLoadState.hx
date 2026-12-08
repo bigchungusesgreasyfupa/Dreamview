@@ -15,7 +15,7 @@ class ModLoadState extends FlxState
 	{
 		var enabledDirs:Array<String> = [];
 		var rules = polymod.format.ParseRules.getDefault();
-		rules.addType("hx", polymod.format.ParseRules.TextFileFormat.SCRIPT);
+		//rules.addType("hx", polymod.format.ParseRules.TextFileFormat.SCRIPT);
 		// fun little mod section
 		var listPath:String = Path.directory(Sys.programPath()) + "/mods/modList.txt";
 		trace(listPath);
@@ -30,9 +30,9 @@ class ModLoadState extends FlxState
 			trace("couldnt find modList, moving on!");
 		}
 		Polymod.init(
-			{modRoot: "./mods/", 
-			assetPrefix: "./assets/", 
-			dirs: enabledDirs, 
+			{modRoot: "mods",
+			dirs: enabledDirs,
+			framework: OPENFL,
 			useScriptedClasses: true,
 			parseRules: rules,
 			errorCallback: function(error:polymod.Polymod.PolymodError)
@@ -40,7 +40,22 @@ class ModLoadState extends FlxState
 				trace('[POLYMOD ${error.severity}] (${error.code}): ${error.message}');
 			},
 			frameworkParams: {
-				coreAssetRedirect: "./assets/"
+				assetLibraryPaths: [
+				'data' => 'data',
+				'images' => 'images',
+				'music' => 'music',
+				'sounds' => 'sounds',
+				'songs' => 'songs',
+				'videos' => 'videos',
+				'tutorial' => 'tutorial',
+				'week1' => 'week1',
+				'week2' => 'week2',
+				'week3' => 'week3',
+				'week4' => 'week4',
+				'week5' => 'week5',
+				'week6' => 'week6'
+				],
+				coreAssetRedirect: "assets"
 			}
 		});
 		//trace("initialized mods");

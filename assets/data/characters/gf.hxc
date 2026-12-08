@@ -1,8 +1,10 @@
+package;
+
 class Gf extends Character
 {
-	public function new(x:Float, y:Float)
+	public function new(x:Float, y:Float, ?character:String)
     {
-        super(x, y);
+		super(x, y, "gf");
 		tex = Paths.getSparrowAtlas('characters/GF_assets');
 		frames = tex;
 		animation.addByPrefix('cheer', 'GF Cheer', 24, false);

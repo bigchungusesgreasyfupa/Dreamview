@@ -13,8 +13,6 @@ import funkin.editors.*;
 
 import funkin.ui.*;
 
-
-
 import funkin.system.*;
 import funkin.system.utils.*;
 import funkin.system.Conductor;

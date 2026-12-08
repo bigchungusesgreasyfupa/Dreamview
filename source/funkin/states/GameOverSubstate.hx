@@ -8,11 +8,11 @@ import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 
 import funkin.system.utils.CoolUtil;
-import funkin.game.ScriptedCharacter;
+import funkin.game.ScriptableCharacter;
 
 class GameOverSubstate extends MusicBeatSubstate
 {
-	var bf:ScriptedCharacter;
+	var bf:ScriptableCharacter;
 	var camFollow:FlxObject;
 
 	var stageSuffix:String = "";
@@ -34,7 +34,7 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		Conductor.songPosition = 0;
 
-		bf = ScriptedCharacter.scriptInit(CoolUtil.formatClassName(daBf), x, y);
+		bf = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(daBf), x, y);
 		add(bf);
 
 		camFollow = new FlxObject(bf.getGraphicMidpoint().x, bf.getGraphicMidpoint().y, 1, 1);

@@ -1,9 +1,11 @@
+package;
+
 class Dad extends Character
 {
-	public function new(x:Float, y:Float)
+	public function new(x:Float, y:Float, ?character:String)
     {
-        super(x, y);
-		tex = Paths.getSparrowAtlas('characters/DADDY_DEAREST', 'shared');
+        super(x, y, "dad");
+		tex = Paths.getSparrowAtlas('characters/DADDY_DEAREST');
 		frames = tex;
 		animation.addByPrefix('idle', 'Dad idle dance', 24);
 		animation.addByPrefix('singUP', 'Dad Sing Note UP', 24);

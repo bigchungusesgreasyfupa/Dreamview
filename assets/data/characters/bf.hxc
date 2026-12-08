@@ -1,9 +1,11 @@
+package;
+
 class Bf extends Character
 {
-	public function new(x:Float, y:Float)
+	public function new(x:Float, y:Float, ?character:String)
     {
-        super(x, y);
-		var tex = Paths.getSparrowAtlas('characters/BOYFRIEND', 'shared');
+        super(x, y, "bf");
+		tex = Paths.getSparrowAtlas('characters/BOYFRIEND');
 		frames = tex;
 
 		trace(tex.frames.length);
