@@ -42,9 +42,13 @@ class Countdown extends FlxContainer
     }
     
     // LIKE. LIKE THE SONG. LIKE THE FHUDFISONG FRMO OTHE OMOD.
+	
+	// what song..???
     public function prepare()
     {
         cache();
+		
+		for (i in 0...beatLength) sprites.push(null);
 
         for (soundName in soundNames) {
             var sound:FlxSound = FlxG.sound.create(Paths.sound('countdown/$type/$soundName')).setup(0.6, 0, false);
@@ -61,6 +65,7 @@ class Countdown extends FlxContainer
                 sprite.antialiasing = antialiasing;
                 sprite.alpha = 0;
                 sprites[i] = sprite;
+				trace(sprite);
                 add(sprite);
             }
         }

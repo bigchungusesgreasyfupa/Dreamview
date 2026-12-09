@@ -1,6 +1,6 @@
-package;
+import funkin.game.ScriptableCharacter;
 
-class Dad extends Character
+class Dad extends ScriptableCharacter
 {
 	public function new(x:Float, y:Float, ?character:String)
     {

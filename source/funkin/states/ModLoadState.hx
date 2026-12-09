@@ -7,12 +7,15 @@ import polymod.Polymod;
 import flixel.FlxG;
 import flixel.FlxState;
 
+import lime.utils.Log;
+
 using StringTools;
 
 class ModLoadState extends FlxState
 {
 	override public function create():Void
 	{
+		Log.level = 5;
 		var enabledDirs:Array<String> = [];
 		var rules = polymod.format.ParseRules.getDefault();
 		//rules.addType("hx", polymod.format.ParseRules.TextFileFormat.SCRIPT);

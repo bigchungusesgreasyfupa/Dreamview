@@ -1,6 +1,6 @@
-package;
+import funkin.game.ScriptableCharacter;
 
-class Bf extends Character
+class Bf extends ScriptableCharacter
 {
 	public function new(x:Float, y:Float, ?character:String)
     {

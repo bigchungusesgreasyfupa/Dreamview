@@ -251,7 +251,7 @@ class PlayState extends MusicBeatState
 		executeModchart = false; // FORCE disable for non cpp targets
 		#end
 
-		trace('Mod chart: ' + executeModchart + " - " + Paths.lua("songs" + songLowercase + "/modchart"));
+		trace('Mod chart: ' + executeModchart + " - " + Paths.lua("songs/" + songLowercase + "/modchart"));
 
 		// var gameCam:FlxCamera = FlxG.camera;
 		camGame = new FlxCamera();
@@ -715,11 +715,17 @@ class PlayState extends MusicBeatState
 				curGf = 'gf';
 		}
 		
+		trace(CoolUtil.formatClassName(curGf));
+		trace(CoolUtil.formatClassName(SONG.player2));
+		trace(CoolUtil.formatClassName(SONG.player1));
+		
 		gf = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(curGf), 400, 130, curGf);
+		trace('gf was a success; ' + gf);
 
 		gf.scrollFactor.set(0.95, 0.95);
 
 		dad = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(SONG.player2), 100, 100, SONG.player2);
+		trace('dad was a success; ' + dad);
 		
 		var camPos:FlxPoint = new FlxPoint(dad.getGraphicMidpoint().x, dad.getGraphicMidpoint().y);
 
@@ -762,6 +768,7 @@ class PlayState extends MusicBeatState
 		}
 
 		boyfriend = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(SONG.player1), 770, 450, SONG.player1);
+		trace('boyfriend was a success; ' + boyfriend);
 		
 		boyfriend.isPlayer = true;
 
@@ -1019,7 +1026,7 @@ class PlayState extends MusicBeatState
 		}
 		else
 		{
-			switch (curSong.toLowerCase())
+			switch (StringTools.replace(curSong," ", "-").toLowerCase())
 			{
 				default:
 					startCountdown();
@@ -1126,12 +1133,13 @@ class PlayState extends MusicBeatState
 	function startCountdown():Void
 	{
 		inCutscene = false;
-
+		
+		trace('hello welcome to cooldownland');
 		for (i in 0...2)
 			generateStaticArrows(i);
 
 
-		#if windows
+		#if desktop
 		// pre lowercasing the song name (startCountdown)
 		var songLowercase = StringTools.replace(PlayState.SONG.song, " ", "-").toLowerCase();
 		switch (songLowercase) {
@@ -1140,6 +1148,7 @@ class PlayState extends MusicBeatState
 		}
 		if (executeModchart)
 		{
+			trace('modchart executed: ' + songLowercase);
 			luaModchart = ModchartState.createModchartState();
 			luaModchart.executeState('start',[songLowercase]);
 		}
@@ -1155,6 +1164,7 @@ class PlayState extends MusicBeatState
 			dad.dance();
 			gf.dance();
 			boyfriend.playAnim('idle');
+			trace(beat);
 			
 			iconBop();
 		});
@@ -1163,7 +1173,6 @@ class PlayState extends MusicBeatState
 	var previousFrameTime:Int = 0;
 	var lastReportedPlayheadPosition:Int = 0;
 	var songTime:Float = 0;
-
 
 	private function getKey(charCode:Int):String
 	{
@@ -1295,7 +1304,7 @@ class PlayState extends MusicBeatState
 		var playerCounter:Int = 0;
 
 		// Per song offset check
-		#if windows
+		#if desktop
 			// pre lowercasing the song name (generateSong)
 			var songLowercase = StringTools.replace(PlayState.SONG.song, " ", "-").toLowerCase();
 				switch (songLowercase) {
@@ -1303,21 +1312,24 @@ class PlayState extends MusicBeatState
 					case 'philly-nice': songLowercase = 'philly';
 				}
 
-			var songPath = 'assets/data/' + songLowercase + '/';
+			var songPath = 'assets/data/songs/' + songLowercase + '/';
 			
-			for(file in sys.FileSystem.readDirectory(songPath))
+			if (sys.FileSystem.exists(songPath))
 			{
-				var path = haxe.io.Path.join([songPath, file]);
-				if(!sys.FileSystem.isDirectory(path))
+				for(file in sys.FileSystem.readDirectory(songPath))
 				{
-					if(path.endsWith('.offset'))
+					var path = haxe.io.Path.join([songPath, file]);
+					if(!sys.FileSystem.isDirectory(path))
 					{
-						trace('Found offset file: ' + path);
-						songOffset = Std.parseFloat(file.substring(0, file.indexOf('.off')));
-						break;
-					}else {
-						trace('Offset file not found. Creating one @: ' + songPath);
-						sys.io.File.saveContent(songPath + songOffset + '.offset', '');
+						if(path.endsWith('.offset'))
+						{
+							trace('Found offset file: ' + path);
+							songOffset = Std.parseFloat(file.substring(0, file.indexOf('.off')));
+							break;
+						}else {
+							trace('Offset file not found. Creating one @: ' + songPath);
+							sys.io.File.saveContent(songPath + songOffset + '.offset', '');
+						}
 					}
 				}
 			}
@@ -1395,6 +1407,7 @@ class PlayState extends MusicBeatState
 		unspawnNotes.sort(sortByShit);
 
 		generatedMusic = true;
+		trace('generated le funks', curSong);
 	}
 
 	function sortByShit(Obj1:Note, Obj2:Note):Int
