@@ -719,13 +719,11 @@ class PlayState extends MusicBeatState
 		trace(CoolUtil.formatClassName(SONG.player2));
 		trace(CoolUtil.formatClassName(SONG.player1));
 		
-		gf = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(curGf), 400, 130, curGf);
-		trace('gf was a success; ' + gf);
+		gf = new Character(400, 130, curGf);
 
 		gf.scrollFactor.set(0.95, 0.95);
 
-		dad = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(SONG.player2), 100, 100, SONG.player2);
-		trace('dad was a success; ' + dad);
+		dad = new Character(100, 100, SONG.player2);
 		
 		var camPos:FlxPoint = new FlxPoint(dad.getGraphicMidpoint().x, dad.getGraphicMidpoint().y);
 
@@ -767,9 +765,7 @@ class PlayState extends MusicBeatState
 				camPos.set(dad.getGraphicMidpoint().x + 300, dad.getGraphicMidpoint().y);
 		}
 
-		boyfriend = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(SONG.player1), 770, 450, SONG.player1);
-		trace('boyfriend was a success; ' + boyfriend);
-		
+		boyfriend = new Character(770, 450, SONG.player1);		
 		boyfriend.isPlayer = true;
 
 		// REPOSITIONING PER STAGE

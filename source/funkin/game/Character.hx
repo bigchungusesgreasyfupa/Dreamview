@@ -23,49 +23,24 @@ class Character extends FlxSprite
 	var danced:Bool = false;
 	
 	public var tex:FlxAtlasFrames;
+	
+	var _polymod_scripts:polymod.hscript.HScriptable.ScriptRunner;
+	var script:polymod.hscript.HScriptable.Script;
 
 	public function new(x:Float, y:Float, ?character:String = "bf")
 	{
-		trace('initializing character $character ...');
+		trace('initializing character $character'+'...');
 		super(x, y);
 		
 		animOffsets = new Map<String, Array<Dynamic>>();
 		curCharacter = character;
 		
-		antialiasing = true;
+		//var cData = ScriptableCharacter.scriptInit(CoolUtil.formatClassName(character), 400, 130, character);
+		//animation = cData.animation;
 		
-		dance();
-
-		if (isPlayer)
+		if (animation.getAnimationList().length == 0 || animation.getAnimationList() == null)
 		{
-			flipX = !flipX;
-
-			// Doesn't flip for BF, since his are already in the right place???
-			if (!curCharacter.startsWith('bf'))
-			{
-				// var animArray
-				var oldRight = animation.getByName('singRIGHT').frames;
-				animation.getByName('singRIGHT').frames = animation.getByName('singLEFT').frames;
-				animation.getByName('singLEFT').frames = oldRight;
-
-				// IF THEY HAVE MISS ANIMATIONS??
-				if (animation.getByName('singRIGHTmiss') != null)
-				{
-					var oldMiss = animation.getByName('singRIGHTmiss').frames;
-					animation.getByName('singRIGHTmiss').frames = animation.getByName('singLEFTmiss').frames;
-					animation.getByName('singLEFTmiss').frames = oldMiss;
-				}
-			}
-		}
-	}
-
-	/*@:hscript({
-		context: [this, playAnim, dance]
-	})*/
-	override function update(elapsed:Float)
-	{
-		if (animation.getAnimationList() == [] || animation.getAnimationList() == null)
-		{
+			trace("hyhr");
 			tex = Paths.getSparrowAtlas('characters/BOYFRIEND');
 			frames = tex;
 
@@ -102,7 +77,45 @@ class Character extends FlxSprite
 			addOffset('deathLoop', 37, 5);
 			addOffset('deathConfirm', 37, 69);
 			addOffset('scared', -4);
+			trace("fallback should be added?");
 		}
+		
+		antialiasing = true;
+		
+		trace("before danc");
+		dance();
+		trace("after danc");
+
+		if (isPlayer)
+		{
+			trace("ispla");
+			flipX = !flipX;
+
+			// Doesn't flip for BF, since his are already in the right place???
+			if (!curCharacter.startsWith('bf'))
+			{
+				// var animArray
+				var oldRight = animation.getByName('singRIGHT').frames;
+				animation.getByName('singRIGHT').frames = animation.getByName('singLEFT').frames;
+				animation.getByName('singLEFT').frames = oldRight;
+
+				// IF THEY HAVE MISS ANIMATIONS??
+				if (animation.getByName('singRIGHTmiss') != null)
+				{
+					var oldMiss = animation.getByName('singRIGHTmiss').frames;
+					animation.getByName('singRIGHTmiss').frames = animation.getByName('singLEFTmiss').frames;
+					animation.getByName('singLEFTmiss').frames = oldMiss;
+				}
+			}
+		}
+		trace("after new");
+	}
+
+	/*@:hscript({
+		context: [this, playAnim, dance]
+	})*/
+	override function update(elapsed:Float)
+	{
 		if (!isPlayer)
 		{
 			if (animation.curAnim.name.startsWith('sing'))
